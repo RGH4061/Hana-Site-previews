@@ -1,7 +1,7 @@
 {
   "keep_html_js": {
-    "js/site-search.js": "bdab60f9d1034d4ffd61d7a9135d618a98314ecb6b35abd9cb68fa030b1af608",
+    "js/site-search.js": "117ea23f8bf4dd2de1232151775dfc674208752bc3738d40bd1b4f754345eaa9",
     "js/insights-hub.js": "23b7986cf56e543e5042437d2e97bbaa6f4e28fd35aef9e10d2145979227b05b",
-    "js/package-finder.js": "3f312732c4a5c0e89159f47d603cdc9a7707fbe0c0cbb61e88cebeb17917d737"
+    "js/package-finder.js": "3ed6fc7dd57cf341fb519d38c5a7cba6e358f3c348eb167888e5dc5365a65db0"
   }
 }
