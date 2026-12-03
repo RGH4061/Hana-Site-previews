@@ -2,15 +2,12 @@
 <html lang="th" data-motion="page">
 <head>
     <meta charset="utf-8" />
-    <meta name="robots" content="noindex, nofollow" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>&#xE02;&#xE49;&#xE2D;&#xE21;&#xE39;&#xE25;&#xE40;&#xE0A;&#xE34;&#xE07;&#xE25;&#xE36;&#xE01; | Hana Microelectronics</title>
 
     <meta name="description" content="&#xE21;&#xE38;&#xE21;&#xE21;&#xE2D;&#xE07;&#xE14;&#xE49;&#xE32;&#xE19;&#xE40;&#xE17;&#xE04;&#xE19;&#xE34;&#xE04;&#xE41;&#xE25;&#xE30;&#xE15;&#xE25;&#xE32;&#xE14;&#xE08;&#xE32;&#xE01; Hana Microelectronics &#xE2D;&#xE18;&#xE34;&#xE1A;&#xE32;&#xE22;&#xE1A;&#xE23;&#xE34;&#xE01;&#xE32;&#xE23;&#xE1C;&#xE25;&#xE34;&#xE15;&#xE2D;&#xE38;&#xE1B;&#xE01;&#xE23;&#xE13;&#xE4C;&#xE2D;&#xE34;&#xE40;&#xE25;&#xE47;&#xE01;&#xE17;&#xE23;&#xE2D;&#xE19;&#xE34;&#xE01;&#xE2A;&#xE4C; (EMS) &#xE41;&#xE25;&#xE30; OSAT &#xE04;&#xE23;&#xE2D;&#xE1A;&#xE04;&#xE25;&#xE38;&#xE21;&#xE15;&#xE25;&#xE32;&#xE14;&#xE01;&#xE25;&#xE38;&#xE48;&#xE21;&#xE22;&#xE32;&#xE19;&#xE22;&#xE19;&#xE15;&#xE4C; RFID &#xE01;&#xE32;&#xE23;&#xE41;&#xE1E;&#xE17;&#xE22;&#xE4C; &#xE2D;&#xE38;&#xE15;&#xE2A;&#xE32;&#xE2B;&#xE01;&#xE23;&#xE23;&#xE21;&#x2026;" />
     <link rel="canonical" href="https://www.hanagroup.com/th/insights" />
-        <link rel="alternate" hreflang="en" href="https://www.hanagroup.com/insights" />
-        <link rel="alternate" hreflang="th" href="https://www.hanagroup.com/th/insights" />
-        <link rel="alternate" hreflang="x-default" href="https://www.hanagroup.com/insights" />
+        <meta name="robots" content="noindex" />
     <meta property="og:site_name" content="Hana Microelectronics" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="&#xE02;&#xE49;&#xE2D;&#xE21;&#xE39;&#xE25;&#xE40;&#xE0A;&#xE34;&#xE07;&#xE25;&#xE36;&#xE01;" />
@@ -30,15 +27,6 @@
     <script src="../js/vendor/lucide.min.js"></script>
 
     
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Blog",
-  "name": "Hana Insights",
-  "url": "https://www.hanagroup.com/insights",
-  "publisher": { "@type": "Organization", "name": "Hana Microelectronics" }
-}
-</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -454,50 +442,19 @@
     </div>
   </section>
 
-  <!-- lead band: featured evergreen + latest industry updates -->
+  <!-- coming soon: replaces the lead band and the card grid while SiteFlags.InsightsLive is false -->
   <div class="ins-featured-bg" data-hana-bg="pcb" data-variant="light" data-accent="cyan" data-fade="none">
-    <div class="hana-wrap ins-lead">
-      <div class="ins-lead-feat">
-        <span class="ins-klabel">Featured</span>
-        <a class="ins-feat-card ins-feat-card--stack" id="insFeatured" href="#"></a>
+    <div class="hana-wrap ins-soon">
+      <div class="ins-soon-text">
+        <span class="ins-klabel">Coming soon</span>
+        <h2>Articles coming soon</h2>
+        <p>We are preparing technical articles on EMS and OSAT manufacturing, including process explainers, packaging guides and commentary on component and market changes. They will be published on this page.</p>
       </div>
-      <div class="ins-updates" data-upd="night" aria-label="Latest industry updates">
-        <div class="head"><h2>Latest industry updates</h2></div>
-        <div id="insUpdList"></div>
-        <button class="all" id="insAllUpdates" type="button">Show older updates &darr;</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- filter rail + card grid -->
-  <div class="ins-layout-bg">
-    <div class="hana-wrap ins-layout">
-      <aside class="ins-sidenav" aria-label="Filter insights">
-        <div class="label">Format</div>
-        <ul class="ins-filternav" id="insFormatNav"></ul>
-        <div class="label">Topic</div>
-        <ul class="ins-filternav" id="insTopicNav"></ul>
-      </aside>
-      <div class="ins-content">
-        <div class="ins-topic-head" id="insTopicHead"></div>
-        <div class="ins-result">
-          <span class="ins-klabel">Showing</span>
-          <span class="ri-count" id="riCount"></span>
-          <button class="ins-reset" id="insReset" type="button" hidden>Clear filters &times;</button>
-        </div>
-        <div class="ins-grid" id="insGrid"></div>
-        <div class="ins-empty" id="insEmpty">No articles in this combination yet.</div>
-        <noscript>
-          <ul class="ins-noscript-list">
-            <li><a href="../insights/commentary/thailand-semiconductor-strategy.html">Thailand&rsquo;s semiconductor strategy: real foundations, open questions</a></li>
-            <li><a href="../insights/commentary/external-laser-source-co-packaged-optics.html">External laser source modules for co-packaged optics: what to watch</a></li>
-            <li><a href="../insights/commentary/global-vehicle-sales-forecast.html">Global vehicle sales forecast: what a hybrid-weighted mix means for electronics</a></li>
-            <li><a href="../insights/commentary/memory-contract-prices-pcba.html">Memory contract prices in 4Q26: what rising DRAM and NAND costs mean for PCBA</a></li>
-            <li><a href="../insights/commentary/power-gan-market-forecast.html">Power GaN market forecast: what the 2031 outlook means for packaging</a></li>
-            <li><a href="../insights/commentary/sic-substrate-market-recovery.html">SiC substrate market recovery: what it means for power packaging</a></li>
-          </ul>
-        </noscript>
-      </div>
+      <nav class="ins-soon-links" aria-label="Explore Hana">
+        <a href="../th/capabilities.html"><span><strong>Capabilities</strong><small>OSAT, microelectronic assembly, PCBA and box build</small></span><i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        <a href="../th/markets.html"><span><strong>Markets</strong><small>Automotive, power, optical, RFID, medical and more</small></span><i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        <a href="../th/locations.html"><span><strong>Locations</strong><small>Plants in Thailand, China, Cambodia and the USA</small></span><i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </nav>
     </div>
   </div>
 
@@ -685,7 +642,6 @@
     </script>
 
     
-    <script src="../js/insights-hub.js?v=I7eYbPVuVD5QQkN9Lpe7qm9OKP01rvnhDSFFl5InsFs"></script>
 
 </body>
 </html>
