@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Hana — Edit insight (Admin)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600;800&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/_tokens.css" />
+    <link rel="stylesheet" href="css/ir-admin.css" />
+    <link rel="stylesheet" href="css/section-nav.css" />
+    <link rel="stylesheet" href="css/insights-admin.css" />
+</head>
+<body class="ir-body"><div id="pv-banner" style="position:sticky;top:0;z-index:999;background:#FFF4D6;border-bottom:1px solid #E6A817;padding:8px 16px;font:13px/1.4 Inter,system-ui,sans-serif;color:#3A2A00">Preview of the Insights admin (8 Dec 2026). Sample data. Buttons that save, approve or publish do nothing here, and the checklist does not recalculate. Only the Power GaN update and the flip chip article open.</div>
+
+    <header class="ir-topbar" data-hana-bg="flow">
+    <div class="ir-brand">
+        <img class="ir-logo" src="images/hana-logo-full.svg" alt="Hana Microelectronics Group" />
+        <span class="ir-divider"></span>
+        <h1 class="ir-title">Insights</h1>
+            <nav class="section-nav" aria-label="Admin sections">
+                <a class="section-nav__item" href="../tickets-admin-mockup.html">Tickets</a>
+                <a class="section-nav__item" href="../ir-admin-mockup.html">Investor relations</a>
+                <a class="section-nav__item" href="../careers-admin-mockup.html">Job listings</a>
+                <span class="section-nav__item section-nav__item--current" aria-current="page">Insights</span>
+    </nav>
+
+    </div>
+    <div class="ir-user">
+        <span class="ir-user-dot"></span>
+        <span>Test user</span>
+    </div>
+</header>
+
+
+    <form method="post" class="ins-form" id="ins-form">
+        <input type="hidden" name="Id" value="u1" />
+
+        <div class="ins-editbar">
+            <div class="ins-editbar-inner">
+                <div class="ins-editbar-left">
+                    <a class="ir-btn" href="admin_insights.html">← All insights</a>
+                    <div class="ins-editbar-title">
+                        <span class="eyebrow">Editing insight</span>
+                        <span class="t" id="ins-title-echo">Power GaN market forecast: what the 2031 outlook means for packaging</span>
+                    </div>
+                        <span class="ins-pill ins-pill--draft">Draft</span>
+
+                </div>
+                <div class="ins-editbar-actions">
+                    <button type="submit" name="action" value="draft" class="ir-btn">Save</button>
+                    <button type="submit" name="action" value="preview" class="ir-btn">Preview</button>
+                        <button type="submit" name="action" value="publish" class="ir-btn ir-btn--primary"
+                                title="">
+                            Approve &amp; publish
+                        </button>
+                </div>
+            </div>
+        </div>
+
+        <main class="ir-wrap ins-editgrid">
+            <div class="ins-col-main">
+
+                <section class="ir-card">
+                    <div class="ir-field">
+                        <label for="Input_Title">Headline</label>
+                        <input class="ins-headline" placeholder="Working title" type="text" data-val="true" data-val-required="Give the article a headline." id="Input_Title" name="Input.Title" value="Power GaN market forecast: what the 2031 outlook means for packaging" />
+                        <span class="ir-val field-validation-valid" data-valmsg-for="Input.Title" data-valmsg-replace="true"></span>
+                    </div>
+                    <div class="ir-field ins-slugrow">
+                        <span class="ins-slugprefix" id="ins-slugprefix">hanagroup.com/insights/commentary/</span>
+                        <input class="ir-cell-mono" aria-label="Page address" type="text" data-val="true" data-val-regex="Lowercase letters, numbers and hyphens only." data-val-regex-pattern="^[a-z0-9]&#x2B;(-[a-z0-9]&#x2B;)*$" data-val-required="Set the page address." id="Input_Slug" name="Input.Slug" value="power-gan-market-forecast" />
+                        <button type="button" class="ir-btn" id="ins-slug-from-title">From headline</button>
+                        <span class="ir-val field-validation-valid" data-valmsg-for="Input.Slug" data-valmsg-replace="true"></span>
+                    </div>
+                    <div class="ir-field">
+                        <label for="Input_Summary">Key takeaways — one or two sentences, used on the hub card</label>
+                        <textarea rows="3" placeholder="What the reader gets out of this." data-val="true" data-val-required="Write the key takeaways." id="Input_Summary" name="Input.Summary">
+A market research report published in August 2026 projects the power GaN market reaching $3.5bn by 2031, with automotive and data center power growing fastest.</textarea>
+                        <span class="ir-val field-validation-valid" data-valmsg-for="Input.Summary" data-valmsg-replace="true"></span>
+                    </div>
+                </section>
+
+                <section class="ir-card ins-source" id="ins-source">
+                    <h3 class="ins-cardhead">In response to</h3>
+                    <p class="ins-hint">Industry updates only. The story this update responds to, shown above the key takeaways.</p>
+                    <div class="ir-field">
+                        <label for="Input_SourceHeadline">Source headline</label>
+                        <input placeholder="As published" type="text" id="Input_SourceHeadline" name="Input.SourceHeadline" value="Power GaN device market growing at 35% CAGR to $3.5bn in 2031" />
+                    </div>
+                    <div class="ir-field">
+                        <label for="Input_SourcePublication">Publication</label>
+                        <input placeholder="e.g. Semiconductor Today" type="text" id="Input_SourcePublication" name="Input.SourcePublication" value="Semiconductor Today" />
+                    </div>
+                    <div class="ir-field">
+                        <label for="Input_SourceUrl">Source link</label>
+                        <input type="url" class="ir-cell-mono" placeholder="https://" id="Input_SourceUrl" name="Input.SourceUrl" value="https://semiconductor-today.com/news_items/2026/aug/yole-200826.shtml" />
+                    </div>
+                    <div class="ir-note"><strong>Before approving an industry update:</strong> no earnings or share-price stories; no competing EMS or OSAT manufacturer named or featured; the story supports manufacturing in Asia or is location-neutral, never onshoring to Europe or the US.</div>
+                </section>
+
+                <section class="ir-card">
+                    <h3 class="ins-cardhead">Article body</h3>
+                    <p class="ins-hint">Paste the whole article here, FAQ and Sources included. Body headings start at H2.</p>
+
+
+                    <div class="ins-toolbar" id="ins-toolbar" role="toolbar" aria-label="Formatting" hidden>
+                        <button type="button" class="ins-tool" data-cmd="bold"><strong>B</strong></button>
+                        <button type="button" class="ins-tool" data-cmd="italic"><em>I</em></button>
+                        <button type="button" class="ins-tool" data-cmd="formatBlock" data-arg="h2">H2</button>
+                        <button type="button" class="ins-tool" data-cmd="formatBlock" data-arg="h3">H3</button>
+                        <button type="button" class="ins-tool" data-cmd="formatBlock" data-arg="p">¶</button>
+                        <button type="button" class="ins-tool" data-cmd="insertUnorderedList">• List</button>
+                        <button type="button" class="ins-tool" data-cmd="insertOrderedList">1. List</button>
+                        <button type="button" class="ins-tool" data-cmd="formatBlock" data-arg="blockquote">Quote</button>
+                        <button type="button" class="ins-tool" data-cmd="createLink">Link</button>
+                        <button type="button" class="ins-tool" data-cmd="removeFormat">Clear</button>
+                        <span class="ins-wordmeter is-warn" id="ins-wordmeter"
+                              data-min="500" data-max="800" data-type="Industry update">
+                            0 words · 500–800 for Industry update
+                        </span>
+                    </div>
+
+                    <div class="ins-bodysurface" id="ins-body-surface" contenteditable="true" hidden></div>
+                    <textarea class="ins-bodyarea" id="ins-body-source" rows="22" data-val="true" data-val-required="Paste the article body." name="Input.BodyHtml">
+</textarea>
+                    <span class="ir-val field-validation-valid" data-valmsg-for="Input.BodyHtml" data-valmsg-replace="true"></span>
+                </section>
+
+                <section class="ir-card">
+                    <div class="ins-cardhead-row">
+                        <h3 class="ins-cardhead">Section lengths</h3>
+                        <span class="ins-hint">120–450 words per H2 · the closing section is exempt</span>
+                    </div>
+                    <div class="ins-sections">
+                            <p class="ins-hint">No H2 headings in the body yet.</p>
+                    </div>
+                </section>
+
+                <section class="ir-card">
+                    <div class="ins-cardhead-row">
+                        <h3 class="ins-cardhead">FAQ</h3>
+                        <span class="ins-hint">1 pairs · 0, or 3 to 5</span>
+                    </div>
+                    <div class="ins-faq-rows" id="ins-faq-rows">
+        <div class="ins-faq-row" data-row>
+            <div class="ins-faq-top">
+                <span class="ir-cell-mono ins-faq-n">1</span>
+                <input type="text" name="Input.Faq[0].Question" value=""
+                       placeholder="Question" aria-label="FAQ question" />
+                <button type="button" class="ins-row-remove" data-remove aria-label="Remove question">Remove</button>
+            </div>
+            <textarea name="Input.Faq[0].Answer" rows="3" data-wordcount="50"
+                      placeholder="Answer — 50 words at most" aria-label="FAQ answer"></textarea>
+            <div class="ins-hint" data-wordcount-out>0 of 50 words</div>
+        </div>
+</div>
+<button type="button" class="ir-btn" data-add="#ins-faq-rows">+ Add a question</button>
+
+                </section>
+
+                <section class="ir-card">
+                    <div class="ins-cardhead-row">
+                        <h3 class="ins-cardhead">Entities</h3>
+                        <span class="ins-hint">3 to 4, each a name and a Wikipedia URL, each named in the body</span>
+                    </div>
+                    <div class="ins-entity-rows" id="ins-entity-rows">
+        <div class="ins-entity-row" data-row>
+            <input type="text" name="Input.Entities[0].Name" value=""
+                   placeholder="Entity name" aria-label="Entity name" />
+            <input type="url" name="Input.Entities[0].Url" value=""
+                   placeholder="https://en.wikipedia.org/wiki/…" aria-label="Wikipedia URL" />
+            <button type="button" class="ins-row-remove" data-remove aria-label="Remove entity">Remove</button>
+        </div>
+</div>
+<button type="button" class="ir-btn" data-add="#ins-entity-rows">+ Add an entity</button>
+
+                </section>
+
+                <section class="ir-card">
+                    <h3 class="ins-cardhead">Sources</h3>
+                    <div class="ins-source-rows" id="ins-source-rows">
+        <p class="ins-hint">None yet. Needed only if the article cites outside figures or research.</p>
+</div>
+<button type="button" class="ir-btn" data-add="#ins-source-rows">+ Add a source</button>
+
+                </section>
+
+                <section class="ir-card">
+                    <h3 class="ins-cardhead">Hero image</h3>
+                    <div class="ins-hero">
+                        <div class="ins-hero-thumb">No image</div>
+                        <div class="ins-hero-fields">
+                            <div class="ir-field">
+                                <label for="Input_HeroImage">Image file</label>
+                                <input placeholder="filename.jpg" type="text" id="Input_HeroImage" name="Input.HeroImage" value="" />
+                            </div>
+                            <div class="ir-field">
+                                <label for="Input_HeroAlt">Image description (alt text)</label>
+                                <input placeholder="Describe the image for screen readers" type="text" id="Input_HeroAlt" name="Input.HeroAlt" value="" />
+                            </div>
+                            <div class="ir-field">
+                                <label for="Input_ShareImage">Share image — leave empty to use the hero image</label>
+                                <input placeholder="share-card.jpg" type="text" id="Input_ShareImage" name="Input.ShareImage" value="" />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="ins-col-side">
+                <section class="ir-card ins-checklist" aria-labelledby="ins-checks-h">
+    <div class="ins-checklist-head">
+        <div class="ins-checklist-toprow">
+            <h3 id="ins-checks-h">Publish checks</h3>
+            <span class="ins-check-pill ins-check-pill--warn">20 warnings</span>
+        </div>
+        <div class="ins-score">
+            <div class="ins-score-track"><div class="ins-score-fill ins-score-fill--warn" style="width:82%"></div></div>
+            <span class="ir-cell-mono">45.0 / 55</span>
+        </div>
+        <p class="ins-checklist-note">Score is guidance only. Blocking issues stop publication; warnings are your call.</p>
+    </div>
+
+        <details class="ins-group">
+            <summary class="ins-group-summary">
+                <span class="ins-group-left">
+                    <span class="ins-group-dot ins-group-dot--pass"></span>
+                    <span class="ins-group-label">Hana house rules</span>
+                </span>
+                <span class="ins-group-count ins-group-count--pass">all passed</span>
+            </summary>
+            <ul class="ins-check-list">
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Customer and competitor names</span>
+                            <span class="ins-check-detail">None found &#xB7; customer list is empty</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Throughput and capacity figures</span>
+                            <span class="ins-check-detail">No cycle times, units per hour or month, or monthly capacity</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Plant-migration wording</span>
+                            <span class="ins-check-detail">No moving or switching production; frame as dual-sourcing</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Removed products</span>
+                            <span class="ins-check-detail">No LCOS, HTPS or microdisplay</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Korea</span>
+                            <span class="ins-check-detail">No Korea, Cheongju, Power Master or PMS</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Unresolved notes</span>
+                            <span class="ins-check-detail">No VERIFY notes or other HTML comments in the body</span>
+                        </span>
+                    </li>
+            </ul>
+        </details>
+        <details class="ins-group" open="open">
+            <summary class="ins-group-summary">
+                <span class="ins-group-left">
+                    <span class="ins-group-dot ins-group-dot--warn"></span>
+                    <span class="ins-group-label">Search listing</span>
+                </span>
+                <span class="ins-group-count ins-group-count--warn">3 warnings</span>
+            </summary>
+            <ul class="ins-check-list">
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Search title length</span>
+                            <span class="ins-check-detail">49 of 60 characters</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Key phrase in the first half of the title</span>
+                            <span class="ins-check-detail">Checked against the first half</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Description length</span>
+                            <span class="ins-check-detail">0 characters &#xB7; 120&#x2013;155</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Description carries the phrases</span>
+                            <span class="ins-check-detail">Key phrase and at least one secondary</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Address format</span>
+                            <span class="ins-check-detail">/insights/commentary/power-gan-market-forecast &#xB7; lowercase, hyphens, no trailing slash</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Address carries the key phrase</span>
+                            <span class="ins-check-detail">No stop words in the address</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Share image set</span>
+                            <span class="ins-check-detail">Nothing to share</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Key takeaways written</span>
+                            <span class="ins-check-detail">25 words</span>
+                        </span>
+                    </li>
+            </ul>
+        </details>
+        <details class="ins-group" open="open">
+            <summary class="ins-group-summary">
+                <span class="ins-group-left">
+                    <span class="ins-group-dot ins-group-dot--warn"></span>
+                    <span class="ins-group-label">Key phrase</span>
+                </span>
+                <span class="ins-group-count ins-group-count--warn">4 warnings</span>
+            </summary>
+            <ul class="ins-check-list">
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Key phrase set</span>
+                            <span class="ins-check-detail">power GaN market</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Four content words at most</span>
+                            <span class="ins-check-detail">3 content words</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">In the headline</span>
+                            <span class="ins-check-detail">Power GaN market forecast: what the 2031 outlook means for packaging</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">In the first 100 words</span>
+                            <span class="ins-check-detail">Opening before the first H2</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">In a subheading</span>
+                            <span class="ins-check-detail">At least one H2</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">In the closing section</span>
+                            <span class="ins-check-detail">No sections yet</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Secondary phrases used</span>
+                            <span class="ins-check-detail">0 set</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Density under 2%</span>
+                            <span class="ins-check-detail">0%</span>
+                        </span>
+                    </li>
+            </ul>
+        </details>
+        <details class="ins-group" open="open">
+            <summary class="ins-group-summary">
+                <span class="ins-group-left">
+                    <span class="ins-group-dot ins-group-dot--warn"></span>
+                    <span class="ins-group-label">Structure</span>
+                </span>
+                <span class="ins-group-count ins-group-count--warn">5 warnings</span>
+            </summary>
+            <ul class="ins-check-list">
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Word count in band</span>
+                            <span class="ins-check-detail">0 words &#xB7; 500&#x2013;800 for Industry update</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Body starts at H2</span>
+                            <span class="ins-check-detail">No H1 in the body</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Opening length</span>
+                            <span class="ins-check-detail">0 words &#xB7; 50&#x2013;100</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Opening wording</span>
+                            <span class="ins-check-detail">No &quot;In this article&quot;, &quot;This article explains&quot;, &quot;In today&#x27;s&quot;</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">No statistic in the first sentence</span>
+                            <span class="ins-check-detail">Percentages and cited figures</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">First H2 arrives early</span>
+                            <span class="ins-check-detail">Within the first 540 words</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Section lengths</span>
+                            <span class="ins-check-detail">Not checked for industry updates</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Section opening sentences</span>
+                            <span class="ins-check-detail">30 words at most</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">One heading asks a question</span>
+                            <span class="ins-check-detail">None end with a question mark</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Headings in sentence case</span>
+                            <span class="ins-check-detail">Only the first word and proper nouns</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Closing section length</span>
+                            <span class="ins-check-detail">No closing section</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Closing does not recap</span>
+                            <span class="ins-check-detail">No &quot;In conclusion&quot;, &quot;In summary&quot;, &quot;To recap&quot;</span>
+                        </span>
+                    </li>
+            </ul>
+        </details>
+        <details class="ins-group" open="open">
+            <summary class="ins-group-summary">
+                <span class="ins-group-left">
+                    <span class="ins-group-dot ins-group-dot--warn"></span>
+                    <span class="ins-group-label">Industry update</span>
+                </span>
+                <span class="ins-group-count ins-group-count--warn">1 warnings</span>
+            </summary>
+            <ul class="ins-check-list">
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Source headline</span>
+                            <span class="ins-check-detail">Power GaN device market growing at 35% CAGR to $3.5bn in 2031</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Source link</span>
+                            <span class="ins-check-detail">https://semiconductor-today.com/news_items/2026/aug/yole-200826.shtml</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Source publication</span>
+                            <span class="ins-check-detail">Semiconductor Today</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Source cited in the body</span>
+                            <span class="ins-check-detail">The source link appears in the article text</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Topic set</span>
+                            <span class="ins-check-detail">Power electronics</span>
+                        </span>
+                    </li>
+            </ul>
+        </details>
+        <details class="ins-group">
+            <summary class="ins-group-summary">
+                <span class="ins-group-left">
+                    <span class="ins-group-dot ins-group-dot--pass"></span>
+                    <span class="ins-group-label">FAQ</span>
+                </span>
+                <span class="ins-group-count ins-group-count--pass">all passed</span>
+            </summary>
+            <ul class="ins-check-list">
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Count</span>
+                            <span class="ins-check-detail">0 pairs &#xB7; 0, or 3 to 5</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Answer length</span>
+                            <span class="ins-check-detail">No FAQ</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">FAQ lifted out of the body</span>
+                            <span class="ins-check-detail">Nothing left in the body</span>
+                        </span>
+                    </li>
+            </ul>
+        </details>
+        <details class="ins-group" open="open">
+            <summary class="ins-group-summary">
+                <span class="ins-group-left">
+                    <span class="ins-group-dot ins-group-dot--warn"></span>
+                    <span class="ins-group-label">Links and call to action</span>
+                </span>
+                <span class="ins-group-count ins-group-count--warn">2 warnings</span>
+            </summary>
+            <ul class="ins-check-list">
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">One internal link</span>
+                            <span class="ins-check-detail">0 link(s) to /markets or /capabilities</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Internal link target set</span>
+                            <span class="ins-check-detail">/capabilities/osat</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Link wording</span>
+                            <span class="ins-check-detail">No vague link text</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Quote links use /contact/rfq</span>
+                            <span class="ins-check-detail">A bare /rfq is flagged</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Ends with a call to action</span>
+                            <span class="ins-check-detail">No /contact link</span>
+                        </span>
+                    </li>
+            </ul>
+        </details>
+        <details class="ins-group" open="open">
+            <summary class="ins-group-summary">
+                <span class="ins-group-left">
+                    <span class="ins-group-dot ins-group-dot--warn"></span>
+                    <span class="ins-group-label">Entities and images</span>
+                </span>
+                <span class="ins-group-count ins-group-count--warn">3 warnings</span>
+            </summary>
+            <ul class="ins-check-list">
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Entity count</span>
+                            <span class="ins-check-detail">0 &#xB7; 3 to 4</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Wikipedia URLs</span>
+                            <span class="ins-check-detail">Each entity links to wikipedia.org</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Entities appear in the body</span>
+                            <span class="ins-check-detail">Each name mentioned at least once</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Image description</span>
+                            <span class="ins-check-detail">No hero image</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Byline</span>
+                            <span class="ins-check-detail">Hana Engineering Team</span>
+                        </span>
+                    </li>
+            </ul>
+        </details>
+        <details class="ins-group" open="open">
+            <summary class="ins-group-summary">
+                <span class="ins-group-left">
+                    <span class="ins-group-dot ins-group-dot--warn"></span>
+                    <span class="ins-group-label">Readability</span>
+                </span>
+                <span class="ins-group-count ins-group-count--warn">2 warnings</span>
+            </summary>
+            <ul class="ins-check-list">
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Paragraph length</span>
+                            <span class="ins-check-detail">2 to 4 sentences each</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--warn">
+                        <span class="ins-check-mark" aria-hidden="true">!</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Average sentence length</span>
+                            <span class="ins-check-detail">0 words &#xB7; 15&#x2013;20</span>
+                        </span>
+                    </li>
+                    <li class="ins-check ins-check--pass">
+                        <span class="ins-check-mark" aria-hidden="true">&#x2713;</span>
+                        <span class="ins-check-body">
+                            <span class="ins-check-label">Repeated openings</span>
+                            <span class="ins-check-detail">No three consecutive sentences starting the same way</span>
+                        </span>
+                    </li>
+            </ul>
+        </details>
+</section>
+
+
+                <section class="ir-card">
+                    <h3 class="ins-cardhead">Article details</h3>
+                    <div class="ir-field">
+                        <label for="Input_Format">Format</label>
+                        <select id="ins-format" data-val="true" data-val-required="The Format field is required." name="Input.Format">
+                                <option value="Guide">Guide</option>
+                                <option value="Explainer">Explainer</option>
+                                <option value="Site profile">Site profile</option>
+                                <option value="Industry update" selected="selected">Industry update</option>
+                        </select>
+                        <span class="ins-hint">Industry updates publish to /insights/commentary/ and appear only in the hub's "Latest industry updates" box.</span>
+                    </div>
+                    <div class="ir-field">
+                        <label for="Input_Topic">Topic</label>
+                        <select data-val="true" data-val-required="The Topic field is required." id="Input_Topic" name="Input.Topic">
+                            <option value="">Not set</option>
+                                <option value="Automotive &amp; electrification">Automotive &amp; electrification</option>
+                                <option value="Power electronics" selected="selected">Power electronics</option>
+                                <option value="AI data-center infrastructure">AI data-center infrastructure</option>
+                                <option value="Optical &amp; sensors">Optical &amp; sensors</option>
+                                <option value="RFID &amp; access control">RFID &amp; access control</option>
+                                <option value="Industrial &amp; IoT">Industrial &amp; IoT</option>
+                                <option value="Packaging &amp; assembly">Packaging &amp; assembly</option>
+                                <option value="Sourcing &amp; supply chain">Sourcing &amp; supply chain</option>
+                        </select>
+                    </div>
+                    <div class="ir-field" id="ins-contenttype-field" hidden="hidden">
+                        <label for="Input_ContentType">Content type — sets the word-count band</label>
+                        <select id="ins-contenttype" data-val="true" data-val-required="The ContentType field is required." name="Input.ContentType">
+                                <option value="Standard" data-min="800" data-max="1500" selected="selected">Standard — 800 to 1,500 words</option>
+                                <option value="Listicle" data-min="1500" data-max="2500">Listicle — 1,500 to 2,500 words</option>
+                                <option value="How-to" data-min="2000" data-max="2800">How-to — 2,000 to 2,800 words</option>
+                                <option value="Announcement" data-min="300" data-max="500">Announcement — 300 to 500 words</option>
+                        </select>
+                    </div>
+                    <div class="ir-field">
+                        <label for="Input_Category">Category</label>
+                        <select data-val="true" data-val-required="The Category field is required." id="Input_Category" name="Input.Category">
+                            <option value="">Not set</option>
+                            <optgroup label="Markets">
+                                    <option value="Automotive">Automotive</option>
+                                    <option value="Industrial and IoT">Industrial and IoT</option>
+                                    <option value="Telecommunications">Telecommunications</option>
+                                    <option value="RFID">RFID</option>
+                                    <option value="Optical and sensors">Optical and sensors</option>
+                                    <option value="Consumer electronics">Consumer electronics</option>
+                                    <option value="Access control">Access control</option>
+                                    <option value="Data centers">Data centers</option>
+                                    <option value="Power management" selected="selected">Power management</option>
+                                    <option value="Medical">Medical</option>
+                            </optgroup>
+                            <optgroup label="Capabilities">
+                                    <option value="PCBA and box build">PCBA and box build</option>
+                                    <option value="OSAT">OSAT</option>
+                                    <option value="Microelectronic assembly">Microelectronic assembly</option>
+                                    <option value="RFID and smart tags">RFID and smart tags</option>
+                                    <option value="Automation and smart manufacturing">Automation and smart manufacturing</option>
+                                    <option value="DFX and JDM">DFX and JDM</option>
+                            </optgroup>
+                        </select>
+                        <span class="ins-hint">The market or capability page this article supports.</span>
+                    </div>
+                    <div class="ir-field">
+                        <label for="Input_BuyerType">Buyer type</label>
+                        <select data-val="true" data-val-required="The BuyerType field is required." id="Input_BuyerType" name="Input.BuyerType">
+                                <option value="EMS">EMS</option>
+                                <option value="Technical" selected="selected">Technical</option>
+                                <option value="Regionality">Regionality</option>
+                        </select>
+                    </div>
+                    <div class="ir-field">
+                        <label for="Input_CapabilityLink">Internal link target</label>
+                        <select data-val="true" data-val-required="Choose the market or capability page this article links to." id="Input_CapabilityLink" name="Input.CapabilityLink">
+                            <option value="">Not set</option>
+                                <option value="/capabilities/pcba-and-box-build">PCBA and box build</option>
+                                <option value="/capabilities/osat" selected="selected">OSAT</option>
+                                <option value="/capabilities/microelectronic-assembly">Microelectronic assembly</option>
+                                <option value="/capabilities/rfid-and-smart-tags">RFID and smart tags</option>
+                                <option value="/capabilities/automation-and-smart-manufacturing">Automation and smart manufacturing</option>
+                                <option value="/capabilities/dfx-and-jdm">DFX and JDM</option>
+                                <option value="/markets/automotive">Automotive market</option>
+                                <option value="/markets/industrial-and-iot">Industrial and IoT market</option>
+                                <option value="/markets/telecommunications">Telecommunications market</option>
+                                <option value="/markets/rfid">RFID market</option>
+                                <option value="/markets/optical-and-sensors">Optical and sensors market</option>
+                                <option value="/markets/consumer-electronics">Consumer electronics market</option>
+                                <option value="/markets/access-control">Access control market</option>
+                                <option value="/markets/data-centers">Data centers market</option>
+                                <option value="/markets/power-management">Power management market</option>
+                                <option value="/markets/medical">Medical market</option>
+                        </select>
+                        <span class="ir-val field-validation-valid" data-valmsg-for="Input.CapabilityLink" data-valmsg-replace="true"></span>
+                    </div>
+                    <div class="ir-field">
+                        <label for="Input_Author">Byline</label>
+                        <select data-val="true" data-val-required="Set the byline." id="Input_Author" name="Input.Author">
+                                <option value="Hana Engineering Team" selected="selected">Hana Engineering Team</option>
+                                <option value="Dr. Anya Sirikul">Dr. Anya Sirikul</option>
+                                <option value="Jirapa K.">Jirapa K.</option>
+                                <option value="Northlight SEO">Northlight SEO</option>
+                        </select>
+                    </div>
+                    <div class="ir-field">
+                        <label for="Input_Tags">Tags — comma separated</label>
+                        <input placeholder="flip chip, packaging" type="text" data-val="true" data-val-required="The Tags field is required." id="Input_Tags" name="Input.Tags" value="" />
+                    </div>
+                    <div class="ir-field">
+                        <label for="Input_Timing">Publish</label>
+                        <select id="ins-timing" data-val="true" data-val-required="The Timing field is required." name="Input.Timing">
+                            <option value="now" selected="selected">As soon as it is approved</option>
+                            <option value="date">On a set date and time</option>
+                        </select>
+                    </div>
+                    <div class="ir-field" id="ins-schedule-field">
+                        <label for="Input_ScheduledFor">Date and time — Indochina Time (UTC+7)</label>
+                        <input type="datetime-local" id="Input_ScheduledFor" name="Input.ScheduledFor" value="" /><input name="__Invariant" type="hidden" value="Input.ScheduledFor" />
+                    </div>
+                </section>
+
+                <section class="ir-card">
+                    <h3 class="ins-cardhead">Search listing and key phrase</h3>
+                    <div class="ir-field">
+                        <label for="Input_PrimaryKeyphrase">Focus key phrase</label>
+                        <input placeholder="e.g. flip chip assembly" type="text" data-val="true" data-val-required="Set the focus key phrase." id="Input_PrimaryKeyphrase" name="Input.PrimaryKeyphrase" value="power GaN market" />
+                        <span class="ir-val field-validation-valid" data-valmsg-for="Input.PrimaryKeyphrase" data-valmsg-replace="true"></span>
+                        <span class="ins-hint">A phrase counts as present when it appears exactly, or when one sentence carries all of its content words.</span>
+                    </div>
+                    <div class="ir-field">
+                        <label for="Input_SecondaryKeyphrases">Secondary phrases — one per line</label>
+                        <textarea rows="3" data-val="true" data-val-required="The SecondaryKeyphrases field is required." id="Input_SecondaryKeyphrases" name="Input.SecondaryKeyphrases">
+</textarea>
+                    </div>
+                    <div class="ir-field">
+                        <label for="Input_MetaTitle">Search title</label>
+                        <input data-counter="60" type="text" data-val="true" data-val-required="Write the search title." id="Input_MetaTitle" name="Input.MetaTitle" value="Power GaN market forecast to 2031 | Hana Insights" />
+                        <span class="ir-val field-validation-valid" data-valmsg-for="Input.MetaTitle" data-valmsg-replace="true"></span>
+                        <div class="ins-counter" data-counter-out>49/60</div>
+                    </div>
+                    <div class="ir-field">
+                        <label for="Input_MetaDescription">Search description</label>
+                        <textarea rows="4" data-counter="155" data-val="true" data-val-required="Write the search description." id="Input_MetaDescription" name="Input.MetaDescription">
+</textarea>
+                        <span class="ir-val field-validation-valid" data-valmsg-for="Input.MetaDescription" data-valmsg-replace="true"></span>
+                        <div class="ins-counter" data-counter-out>0/155</div>
+                    </div>
+                    <div class="ins-serp">
+                        <div class="ins-serp-url ir-cell-mono">hanagroup.com › insights › power-gan-market-forecast</div>
+                        <div class="ins-serp-title">Power GaN market forecast to 2031 | Hana Insights</div>
+                        <div class="ins-serp-desc">A market research report published in August 2026 projects the power GaN market reaching $3.5bn by 2031, with automotive and data center power growing fastest.</div>
+                    </div>
+                    <div class="ir-field">
+                        <label for="Input_Canonical">Canonical — set automatically, editable</label>
+                        <input class="ir-cell-mono" placeholder="https://hanagroup.com/insights/commentary/power-gan-market-forecast" type="text" id="Input_Canonical" name="Input.Canonical" value="" />
+                    </div>
+                </section>
+
+                <section class="ir-card">
+                    <h3 class="ins-cardhead">Set by the system</h3>
+                    <dl class="ins-auto">
+                        <dt>Read time</dt><dd class="ir-cell-mono">1 min</dd>
+                        <dt>Word count</dt><dd class="ir-cell-mono">0</dd>
+                        <dt>Publish date</dt><dd class="ir-cell-mono">On approval</dd>
+                        <dt>Last modified</dt><dd class="ir-cell-mono">08 Oct 2026</dd>
+                        <dt>Index setting</dt><dd class="ir-cell-mono">Index when published</dd>
+                        <dt>Structured data</dt><dd class="ir-cell-mono">Article &#xB7; Breadcrumb</dd>
+                    </dl>
+                </section>
+
+                    <section class="ir-card">
+                        <h3 class="ins-cardhead">History</h3>
+                        <ul class="ins-history">
+                                <li><span class="ir-cell-mono">08 Oct 2026</span><span>Draft created by Northlight SEO</span></li>
+                        </ul>
+                    </section>
+            </aside>
+        </main>
+    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEco6EArHumCqUp3aiRYqy9lGAsC9yIzyZ5abEbFLDnn1aDge47VnLDXJOZAka39ABmjzXUWEDQshbN4phGKjJph5QIsKpN-Bs-VILkF7pb6sDszM-SuvGA813wbrYI5m3PmHDGUZmRhMXNLWZ9lgjiojJPBVkRo27Z_RUZnsnLDNg" /></form>
+
+
+    <script src="js/hana-backgrounds.js?v=8nC7_kdiMF0u2FVPXnm6L1LANBstFtlLrqDYQ-rP7bs"></script>
+    <script src="js/insights-admin.js?v=FnWEXX3Jp7_decvasWf9yNKXt0-f3d412S-EY_ShSTo"></script>
+<script>
+(function () {
+  var pages = ['admin_insights.html', 'admin_insights_article_id_u1.html', 'admin_insights_article_id_a1.html'];
+  document.addEventListener('submit', function (e) {
+    e.preventDefault();
+    alert('Preview only: saving, approving and publishing need the live admin.');
+  }, true);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (/^admin_insights/.test(h) && pages.indexOf(h.split('#')[0]) < 0) {
+      e.preventDefault();
+      alert('Preview only: this article has no page in the preview. Open the Power GaN update or the flip chip article.');
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>
