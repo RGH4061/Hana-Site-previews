@@ -35,55 +35,40 @@
 </header>
 
 
-    <div class="ins-statsbar">
-        <div class="ins-statsbar-inner">
-            <div class="ins-stat"><div class="v ins-stat--published">5</div><div class="l">Published</div></div>
-            <div class="ins-stat"><div class="v ins-stat--review">0</div><div class="l">In review</div></div>
-            <div class="ins-stat"><div class="v ins-stat--draft">1</div><div class="l">Drafts</div></div>
-            <div class="ins-stat"><div class="v ins-stat--scheduled">0</div><div class="l">Scheduled</div></div>
-        </div>
-    </div>
-
     <main class="ir-wrap">
         <nav class="ir-tabs ins-listtabs" aria-label="Insights content">
             <a class="ir-tab" href="admin_insights.html">Articles <span class="ins-tabcount">9</span></a>
             <a class="ir-tab is-active" href="admin_insights_tab_updates.html">Industry updates <span class="ins-tabcount">6</span></a>
         </nav>
+        <div class="ins-statusbar" id="ins-statusbar" role="group" aria-label="Filter by status">
+                <button type="button" class="ins-statusbtn ins-statusbtn--review" data-status="review" aria-pressed="false">
+                    <span class="v">0</span><span class="l">In review</span>
+                </button>
+                <button type="button" class="ins-statusbtn ins-statusbtn--draft" data-status="draft" aria-pressed="false">
+                    <span class="v">1</span><span class="l">Drafts</span>
+                </button>
+                <button type="button" class="ins-statusbtn ins-statusbtn--scheduled" data-status="scheduled" aria-pressed="false">
+                    <span class="v">0</span><span class="l">Scheduled</span>
+                </button>
+                <button type="button" class="ins-statusbtn ins-statusbtn--published" data-status="published" aria-pressed="false">
+                    <span class="v">5</span><span class="l">Published</span>
+                </button>
+        </div>
         <div class="ir-filters" id="ins-filters">
-    <label for="ins-f-status">Status</label>
-    <select id="ins-f-status" data-filter="status">
-        <option value="">Any status</option>
-        <option value="draft">Draft</option>
-        <option value="review">In review</option>
-        <option value="scheduled">Scheduled</option>
-        <option value="published">Published</option>
-        <option value="archived">Archived</option>
-    </select>
+    <input type="hidden" id="ins-f-status" data-filter="status" value="" />
 
-    <label for="ins-f-category">Category</label>
-    <select id="ins-f-category" data-filter="category">
-        <option value="">All</option>
-        <optgroup label="Markets">
-                <option value="Automotive">Automotive</option>
-                <option value="Industrial and IoT">Industrial and IoT</option>
-                <option value="Telecommunications">Telecommunications</option>
-                <option value="RFID">RFID</option>
-                <option value="Optical and sensors">Optical and sensors</option>
-                <option value="Consumer electronics">Consumer electronics</option>
-                <option value="Access control">Access control</option>
-                <option value="Data centers">Data centers</option>
-                <option value="Power management">Power management</option>
-                <option value="Medical">Medical</option>
-        </optgroup>
-        <optgroup label="Capabilities">
-                <option value="PCBA and box build">PCBA and box build</option>
-                <option value="OSAT">OSAT</option>
-                <option value="Microelectronic assembly">Microelectronic assembly</option>
-                <option value="RFID and smart tags">RFID and smart tags</option>
-                <option value="Automation and smart manufacturing">Automation and smart manufacturing</option>
-                <option value="DFX and JDM">DFX and JDM</option>
-        </optgroup>
-    </select>
+        <label for="ins-f-category">Topic</label>
+        <select id="ins-f-category" data-filter="category">
+            <option value="">All topics</option>
+                <option value="Automotive &amp; electrification">Automotive &amp; electrification</option>
+                <option value="Power electronics">Power electronics</option>
+                <option value="AI data-center infrastructure">AI data-center infrastructure</option>
+                <option value="Optical &amp; sensors">Optical &amp; sensors</option>
+                <option value="RFID &amp; access control">RFID &amp; access control</option>
+                <option value="Industrial &amp; IoT">Industrial &amp; IoT</option>
+                <option value="Packaging &amp; assembly">Packaging &amp; assembly</option>
+                <option value="Sourcing &amp; supply chain">Sourcing &amp; supply chain</option>
+        </select>
 
     <label for="ins-f-author">Author</label>
     <select id="ins-f-author" data-filter="author">
@@ -109,21 +94,24 @@
         <div class="ir-listwrap">
             <div class="ir-grid ir-grid--insights" id="ins-list">
                 <div class="ir-headrow">
-                    <div>Update</div><div>Topic</div><div>Format</div>
+                    <div>Update</div><div>Topic</div><div>Source</div>
                     <div>Checks</div><div>Updated</div><div>Status</div><div></div>
                 </div>
-                    <div class="ir-row ins-row ins-row--draft"
-     data-status="draft" data-category="Power management" data-format="Industry update" data-author="Hana Engineering Team"
+                    <div class="ir-row ins-row"
+     data-status="draft" data-category="Power electronics" data-format="Industry update" data-author="Hana Engineering Team"
+     data-group="rest"
      data-haystack="power gan market forecast: what the 2031 outlook means for packaging power-gan-market-forecast power gan market a market research report published in august 2026 projects the power gan market reaching $3.5bn by 2031, with automotive and data center power growing fastest.">
     <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_u1.html">
         <span class="t">Power GaN market forecast: what the 2031 outlook means for packaging</span>
-        <span class="sub ir-cell-mono">/insights/commentary/power-gan-market-forecast</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/commentary/power-gan-market-forecast">/insights/commentary/power-gan-market-forecast</span>
     </a>
     <div class="ir-cell-muted">Power electronics</div>
-    <div class="ir-cell-muted">Industry update</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">20 warnings</span>
+    <div class="ir-cell-muted">Semiconductor Today</div>
+    <div>    <span class="ins-check-quiet">20 to review</span>
 </div>
-    <div class="ir-cell-mono">08 Oct 2026</div>
+    <div class="ins-date">
+        <span title="08 Oct 2026">08 Oct 2026</span>
+    </div>
     <div>
         <span class="ins-pill ins-pill--draft">Draft</span>
 
@@ -131,113 +119,127 @@
     <div class="ir-cell-actions">
             <form method="post" action="/admin/insights?id=u1&amp;handler=SendForReview">
                 <button type="submit" class="ir-btn">Send for review</button>
-            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEelh_V8DzNeyEtwJ6INjLVblNTTYbNWD1vJyiIApy-kx7Vny7JQAJA6L70Zm5cV_Dj00HDfka01uN4TZ3_ZNVsCdsdKKyRMkA1FdT5wwBlw7FIXX5gXcS59T8fhet87-ar7aBrhK0MIicFj--3MJdirBXk5tcZd11G91vJt-gJx6A" /></form>
-        <a class="ir-btn" href="admin_insights_article_id_u1.html">Edit</a>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEfBDhPcPtIDP5pMbi9I4JlHD4eKnQx29125vTNZCEGpzvOAuAHtK3poiFrZWjwZxWmYtV5XEhN0ueTHDLhI1dxLKoKag48KqOqpDZHfBk5lxK8BRhwfk39nVoHerZZlAWzQ52UCLlS-OwAy-saLJ3LZYAocF1LQxje_9iVT8ffpeA" /></form>
     </div>
 </div>
 
-                    <div class="ir-row ins-row ins-row--published"
-     data-status="published" data-category="" data-format="Industry update" data-author="Hana Engineering Team"
+                    <div class="ir-row ins-row"
+     data-status="published" data-category="AI data-center infrastructure" data-format="Industry update" data-author="Hana Engineering Team"
+     data-group="rest"
      data-haystack="external laser source modules for co-packaged optics: what to watch external-laser-source-co-packaged-optics external laser source ">
     <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_u3.html">
         <span class="t">External laser source modules for co-packaged optics: what to watch</span>
-        <span class="sub ir-cell-mono">/insights/commentary/external-laser-source-co-packaged-optics</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/commentary/external-laser-source-co-packaged-optics">/insights/commentary/external-laser-source-co-packaged-optics</span>
     </a>
     <div class="ir-cell-muted">AI data-center infrastructure</div>
-    <div class="ir-cell-muted">Industry update</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">23 warnings</span>
+    <div class="ir-cell-muted">LEDinside (reposting optics.org)</div>
+    <div>    <span class="ins-check-quiet">23 to review</span>
 </div>
-    <div class="ir-cell-mono">08 Oct 2026</div>
+    <div class="ins-date">
+        <span title="08 Oct 2026">08 Oct 2026</span>
+            <span class="ins-age">8 weeks old</span>
+    </div>
     <div>
         <span class="ins-pill ins-pill--published">Published</span>
 
     </div>
     <div class="ir-cell-actions">
-        <a class="ir-btn" href="admin_insights_article_id_u3.html">Edit</a>
     </div>
 </div>
 
-                    <div class="ir-row ins-row ins-row--published"
-     data-status="published" data-category="" data-format="Industry update" data-author="Hana Engineering Team"
+                    <div class="ir-row ins-row"
+     data-status="published" data-category="Automotive &amp; electrification" data-format="Industry update" data-author="Hana Engineering Team"
+     data-group="rest"
      data-haystack="global vehicle sales forecast: what a hybrid-weighted mix means for electronics global-vehicle-sales-forecast global vehicle sales forecast ">
     <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_u4.html">
         <span class="t">Global vehicle sales forecast: what a hybrid-weighted mix means for electronics</span>
-        <span class="sub ir-cell-mono">/insights/commentary/global-vehicle-sales-forecast</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/commentary/global-vehicle-sales-forecast">/insights/commentary/global-vehicle-sales-forecast</span>
     </a>
     <div class="ir-cell-muted">Automotive &amp; electrification</div>
-    <div class="ir-cell-muted">Industry update</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">23 warnings</span>
+    <div class="ir-cell-muted">TrendForce</div>
+    <div>    <span class="ins-check-quiet">23 to review</span>
 </div>
-    <div class="ir-cell-mono">08 Oct 2026</div>
+    <div class="ins-date">
+        <span title="08 Oct 2026">08 Oct 2026</span>
+            <span class="ins-age">8 weeks old</span>
+    </div>
     <div>
         <span class="ins-pill ins-pill--published">Published</span>
 
     </div>
     <div class="ir-cell-actions">
-        <a class="ir-btn" href="admin_insights_article_id_u4.html">Edit</a>
     </div>
 </div>
 
-                    <div class="ir-row ins-row ins-row--published"
-     data-status="published" data-category="" data-format="Industry update" data-author="Hana Engineering Team"
+                    <div class="ir-row ins-row"
+     data-status="published" data-category="Sourcing &amp; supply chain" data-format="Industry update" data-author="Hana Engineering Team"
+     data-group="rest"
      data-haystack="memory contract prices in 4q26: what rising dram and nand costs mean for pcba memory-contract-prices-pcba memory contract prices ">
     <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_u5.html">
         <span class="t">Memory contract prices in 4Q26: what rising DRAM and NAND costs mean for PCBA</span>
-        <span class="sub ir-cell-mono">/insights/commentary/memory-contract-prices-pcba</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/commentary/memory-contract-prices-pcba">/insights/commentary/memory-contract-prices-pcba</span>
     </a>
     <div class="ir-cell-muted">Sourcing &amp; supply chain</div>
-    <div class="ir-cell-muted">Industry update</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">23 warnings</span>
+    <div class="ir-cell-muted">TrendForce</div>
+    <div>    <span class="ins-check-quiet">23 to review</span>
 </div>
-    <div class="ir-cell-mono">08 Oct 2026</div>
+    <div class="ins-date">
+        <span title="08 Oct 2026">08 Oct 2026</span>
+            <span class="ins-age">8 weeks old</span>
+    </div>
     <div>
         <span class="ins-pill ins-pill--published">Published</span>
 
     </div>
     <div class="ir-cell-actions">
-        <a class="ir-btn" href="admin_insights_article_id_u5.html">Edit</a>
     </div>
 </div>
 
-                    <div class="ir-row ins-row ins-row--published"
-     data-status="published" data-category="" data-format="Industry update" data-author="Hana Engineering Team"
+                    <div class="ir-row ins-row"
+     data-status="published" data-category="Power electronics" data-format="Industry update" data-author="Hana Engineering Team"
+     data-group="rest"
      data-haystack="sic substrate market recovery: what it means for power packaging sic-substrate-market-recovery sic substrate market ">
     <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_u6.html">
         <span class="t">SiC substrate market recovery: what it means for power packaging</span>
-        <span class="sub ir-cell-mono">/insights/commentary/sic-substrate-market-recovery</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/commentary/sic-substrate-market-recovery">/insights/commentary/sic-substrate-market-recovery</span>
     </a>
     <div class="ir-cell-muted">Power electronics</div>
-    <div class="ir-cell-muted">Industry update</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">23 warnings</span>
+    <div class="ir-cell-muted">DIGITIMES Research</div>
+    <div>    <span class="ins-check-quiet">23 to review</span>
 </div>
-    <div class="ir-cell-mono">08 Oct 2026</div>
+    <div class="ins-date">
+        <span title="08 Oct 2026">08 Oct 2026</span>
+            <span class="ins-age">8 weeks old</span>
+    </div>
     <div>
         <span class="ins-pill ins-pill--published">Published</span>
 
     </div>
     <div class="ir-cell-actions">
-        <a class="ir-btn" href="admin_insights_article_id_u6.html">Edit</a>
     </div>
 </div>
 
-                    <div class="ir-row ins-row ins-row--published"
-     data-status="published" data-category="" data-format="Industry update" data-author="Hana Engineering Team"
+                    <div class="ir-row ins-row"
+     data-status="published" data-category="Sourcing &amp; supply chain" data-format="Industry update" data-author="Hana Engineering Team"
+     data-group="rest"
      data-haystack="thailand&#x27;s semiconductor strategy: real foundations, open questions thailand-semiconductor-strategy thailand semiconductor strategy ">
     <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_u2.html">
         <span class="t">Thailand&#x27;s semiconductor strategy: real foundations, open questions</span>
-        <span class="sub ir-cell-mono">/insights/commentary/thailand-semiconductor-strategy</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/commentary/thailand-semiconductor-strategy">/insights/commentary/thailand-semiconductor-strategy</span>
     </a>
     <div class="ir-cell-muted">Sourcing &amp; supply chain</div>
-    <div class="ir-cell-muted">Industry update</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">23 warnings</span>
+    <div class="ir-cell-muted">Developing Telecoms</div>
+    <div>    <span class="ins-check-quiet">23 to review</span>
 </div>
-    <div class="ir-cell-mono">06 Oct 2026</div>
+    <div class="ins-date">
+        <span title="06 Oct 2026">06 Oct 2026</span>
+            <span class="ins-age">9 weeks old</span>
+    </div>
     <div>
         <span class="ins-pill ins-pill--published">Published</span>
 
     </div>
     <div class="ir-cell-actions">
-        <a class="ir-btn" href="admin_insights_article_id_u2.html">Edit</a>
     </div>
 </div>
 
@@ -257,7 +259,7 @@
 
 
     <script src="js/hana-backgrounds.js?v=8nC7_kdiMF0u2FVPXnm6L1LANBstFtlLrqDYQ-rP7bs"></script>
-    <script src="js/insights-admin.js?v=sRWNdZVOEjHDzHsTeEGtNea8o60HmEdv6XrwX0aELv0"></script>
+    <script src="js/insights-admin.js?v=cpVJcYbtjACFE5-BbW1ZDZ2Jp2cBFRw6e0ZSGIfIWmE"></script>
 <script>
 (function () {
   var pages = ['admin_insights.html','admin_insights_tab_updates.html','admin_insights_article_id_u1.html','admin_insights_article_id_a1.html','admin_insights_article_new_update.html','admin_insights_article_new.html'];

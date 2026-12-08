@@ -35,55 +35,55 @@
 </header>
 
 
-    <div class="ins-statsbar">
-        <div class="ins-statsbar-inner">
-            <div class="ins-stat"><div class="v ins-stat--published">3</div><div class="l">Published</div></div>
-            <div class="ins-stat"><div class="v ins-stat--review">2</div><div class="l">In review</div></div>
-            <div class="ins-stat"><div class="v ins-stat--draft">2</div><div class="l">Drafts</div></div>
-            <div class="ins-stat"><div class="v ins-stat--scheduled">1</div><div class="l">Scheduled</div></div>
-        </div>
-    </div>
-
     <main class="ir-wrap">
         <nav class="ir-tabs ins-listtabs" aria-label="Insights content">
             <a class="ir-tab is-active" href="admin_insights.html">Articles <span class="ins-tabcount">9</span></a>
             <a class="ir-tab" href="admin_insights_tab_updates.html">Industry updates <span class="ins-tabcount">6</span></a>
         </nav>
+        <div class="ins-statusbar" id="ins-statusbar" role="group" aria-label="Filter by status">
+                <button type="button" class="ins-statusbtn ins-statusbtn--review" data-status="review" aria-pressed="false">
+                    <span class="v">2</span><span class="l">In review</span>
+                </button>
+                <button type="button" class="ins-statusbtn ins-statusbtn--draft" data-status="draft" aria-pressed="false">
+                    <span class="v">2</span><span class="l">Drafts</span>
+                </button>
+                <button type="button" class="ins-statusbtn ins-statusbtn--scheduled" data-status="scheduled" aria-pressed="false">
+                    <span class="v">1</span><span class="l">Scheduled</span>
+                </button>
+                <button type="button" class="ins-statusbtn ins-statusbtn--published" data-status="published" aria-pressed="false">
+                    <span class="v">3</span><span class="l">Published</span>
+                </button>
+                <button type="button" class="ins-statusbtn ins-statusbtn--archived" data-status="archived" aria-pressed="false">
+                    <span class="v">1</span><span class="l">Archived</span>
+                </button>
+        </div>
         <div class="ir-filters" id="ins-filters">
-    <label for="ins-f-status">Status</label>
-    <select id="ins-f-status" data-filter="status">
-        <option value="">Any status</option>
-        <option value="draft">Draft</option>
-        <option value="review">In review</option>
-        <option value="scheduled">Scheduled</option>
-        <option value="published">Published</option>
-        <option value="archived">Archived</option>
-    </select>
+    <input type="hidden" id="ins-f-status" data-filter="status" value="" />
 
-    <label for="ins-f-category">Category</label>
-    <select id="ins-f-category" data-filter="category">
-        <option value="">All</option>
-        <optgroup label="Markets">
-                <option value="Automotive">Automotive</option>
-                <option value="Industrial and IoT">Industrial and IoT</option>
-                <option value="Telecommunications">Telecommunications</option>
-                <option value="RFID">RFID</option>
-                <option value="Optical and sensors">Optical and sensors</option>
-                <option value="Consumer electronics">Consumer electronics</option>
-                <option value="Access control">Access control</option>
-                <option value="Data centers">Data centers</option>
-                <option value="Power management">Power management</option>
-                <option value="Medical">Medical</option>
-        </optgroup>
-        <optgroup label="Capabilities">
-                <option value="PCBA and box build">PCBA and box build</option>
-                <option value="OSAT">OSAT</option>
-                <option value="Microelectronic assembly">Microelectronic assembly</option>
-                <option value="RFID and smart tags">RFID and smart tags</option>
-                <option value="Automation and smart manufacturing">Automation and smart manufacturing</option>
-                <option value="DFX and JDM">DFX and JDM</option>
-        </optgroup>
-    </select>
+        <label for="ins-f-category">Category</label>
+        <select id="ins-f-category" data-filter="category">
+            <option value="">All</option>
+            <optgroup label="Markets">
+                    <option value="Automotive">Automotive</option>
+                    <option value="Industrial and IoT">Industrial and IoT</option>
+                    <option value="Telecommunications">Telecommunications</option>
+                    <option value="RFID">RFID</option>
+                    <option value="Optical and sensors">Optical and sensors</option>
+                    <option value="Consumer electronics">Consumer electronics</option>
+                    <option value="Access control">Access control</option>
+                    <option value="Data centers">Data centers</option>
+                    <option value="Power management">Power management</option>
+                    <option value="Medical">Medical</option>
+            </optgroup>
+            <optgroup label="Capabilities">
+                    <option value="PCBA and box build">PCBA and box build</option>
+                    <option value="OSAT">OSAT</option>
+                    <option value="Microelectronic assembly">Microelectronic assembly</option>
+                    <option value="RFID and smart tags">RFID and smart tags</option>
+                    <option value="Automation and smart manufacturing">Automation and smart manufacturing</option>
+                    <option value="DFX and JDM">DFX and JDM</option>
+            </optgroup>
+        </select>
 
     <label for="ins-f-author">Author</label>
     <select id="ins-f-author" data-filter="author">
@@ -112,18 +112,22 @@
                     <div>Article</div><div>Category</div><div>Format</div>
                     <div>Checks</div><div>Updated</div><div>Status</div><div></div>
                 </div>
-                    <div class="ir-row ins-row ins-row--review"
+                    <div class="ins-grouphead" data-grouphead="review">Waiting for approval (2)</div>
+                    <div class="ir-row ins-row"
      data-status="review" data-category="Microelectronic assembly" data-format="Explainer" data-author="Hana Engineering Team"
+     data-group="review"
      data-haystack="flip chip or wire bond: how to choose flip-chip-or-wire-bond flip chip assembly flip chip shortens the thermal path and the footprint; wire bond stays cheaper and easier to rework. this sets out how to decide per part rather than per platform.">
     <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_a1.html">
         <span class="t">Flip chip or wire bond: how to choose</span>
-        <span class="sub ir-cell-mono">/insights/flip-chip-or-wire-bond</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/flip-chip-or-wire-bond">/insights/flip-chip-or-wire-bond</span>
     </a>
     <div class="ir-cell-muted">Microelectronic assembly</div>
     <div class="ir-cell-muted">Explainer</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">12 warnings</span>
+    <div>    <span class="ins-check-quiet">12 to review</span>
 </div>
-    <div class="ir-cell-mono">15 Sep 2026 14:22</div>
+    <div class="ins-date">
+        <span title="15 Sep 2026 14:22">15 Sep 2026</span>
+    </div>
     <div>
         <span class="ins-pill ins-pill--review">In review</span>
 
@@ -131,132 +135,25 @@
     <div class="ir-cell-actions">
             <form method="post" action="/admin/insights?id=a1&amp;handler=Approve">
                 <button type="submit" class="ir-btn ir-btn--go">Approve</button>
-            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEdIEQKtF169S3CHEQ8rHM8-E0bXVnop2t7ZsG9yP9aITXLjfre6iYzNVldm98sUl25RIdTCZwxzfn1i3r7NJ45SWUiJWBiW8GDCWqFZayYjU57EDJgrMTekWc5mlu9EmnWRXPuksNe3gaQA8W3pQo19G1FNwHQVjp_p1iO49rdjWQ" /></form>
-        <a class="ir-btn" href="admin_insights_article_id_a1.html">Edit</a>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEdUmhzh6zTNq__QduySOXI7Cg4UyNTrWGgXjgVBG_DFBTFD56MlXKVcyXTsPFwXm8E1x7eYyPv01zfClp46FDM-5l7p-7nHGhgYW1dHHKC0kb_jUhs95o1yOfSo9CxcUQpcLxVLKW-a8DoZkXdVY0RdeMxETobaDpDSfrwrlD4GFg" /></form>
     </div>
 </div>
 
-                    <div class="ir-row ins-row ins-row--draft"
-     data-status="draft" data-category="Optical and sensors" data-format="Explainer" data-author="Northlight SEO"
-     data-haystack="reading a photonics datasheet without getting burned reading-a-photonics-datasheet photonics datasheet ">
-    <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_a2.html">
-        <span class="t">Reading a photonics datasheet without getting burned</span>
-        <span class="sub ir-cell-mono">/insights/reading-a-photonics-datasheet</span>
-    </a>
-    <div class="ir-cell-muted">Optical and sensors</div>
-    <div class="ir-cell-muted">Explainer</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">23 warnings</span>
-</div>
-    <div class="ir-cell-mono">12 Sep 2026</div>
-    <div>
-        <span class="ins-pill ins-pill--draft">Draft</span>
-
-    </div>
-    <div class="ir-cell-actions">
-            <form method="post" action="/admin/insights?id=a2&amp;handler=SendForReview">
-                <button type="submit" class="ir-btn">Send for review</button>
-            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEdIEQKtF169S3CHEQ8rHM8-E0bXVnop2t7ZsG9yP9aITXLjfre6iYzNVldm98sUl25RIdTCZwxzfn1i3r7NJ45SWUiJWBiW8GDCWqFZayYjU57EDJgrMTekWc5mlu9EmnWRXPuksNe3gaQA8W3pQo19G1FNwHQVjp_p1iO49rdjWQ" /></form>
-        <a class="ir-btn" href="admin_insights_article_id_a2.html">Edit</a>
-    </div>
-</div>
-
-                    <div class="ir-row ins-row ins-row--published"
-     data-status="published" data-category="OSAT" data-format="Explainer" data-author="Jirapa K."
-     data-haystack="what changed in our supplier audits after the volterra recall supplier-audits-after-volterra supplier audit ">
-    <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_a3.html">
-        <span class="t">What changed in our supplier audits after the Volterra recall</span>
-        <span class="sub ir-cell-mono">/insights/supplier-audits-after-volterra</span>
-    </a>
-    <div class="ir-cell-muted">OSAT</div>
-    <div class="ir-cell-muted">Explainer</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">23 warnings</span>
-</div>
-    <div class="ir-cell-mono">08 Sep 2026</div>
-    <div>
-        <span class="ins-pill ins-pill--published">Published</span>
-
-    </div>
-    <div class="ir-cell-actions">
-        <a class="ir-btn" href="admin_insights_article_id_a3.html">Edit</a>
-    </div>
-</div>
-
-                    <div class="ir-row ins-row ins-row--scheduled"
-     data-status="scheduled" data-category="PCBA and box build" data-format="Explainer" data-author="Northlight SEO"
-     data-haystack="five questions to ask before moving an smt line questions-before-moving-an-smt-line smt line relocation ">
-    <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_a4.html">
-        <span class="t">Five questions to ask before moving an SMT line</span>
-        <span class="sub ir-cell-mono">/insights/questions-before-moving-an-smt-line</span>
-    </a>
-    <div class="ir-cell-muted">PCBA and box build</div>
-    <div class="ir-cell-muted">Explainer</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">25 warnings</span>
-</div>
-    <div class="ir-cell-mono">04 Sep 2026</div>
-    <div>
-        <span class="ins-pill ins-pill--scheduled">Scheduled</span>
-
-            <span class="ins-golive">2026-09-22 09:00</span>
-    </div>
-    <div class="ir-cell-actions">
-        <a class="ir-btn" href="admin_insights_article_id_a4.html">Edit</a>
-    </div>
-</div>
-
-                    <div class="ir-row ins-row ins-row--published"
-     data-status="published" data-category="Automation and smart manufacturing" data-format="Explainer" data-author="Jirapa K."
-     data-haystack="scope 2 emissions at a contract manufacturer, honestly accounted scope-2-emissions-contract-manufacturing scope 2 emissions ">
-    <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_a5.html">
-        <span class="t">Scope 2 emissions at a contract manufacturer, honestly accounted</span>
-        <span class="sub ir-cell-mono">/insights/scope-2-emissions-contract-manufacturing</span>
-    </a>
-    <div class="ir-cell-muted">Automation and smart manufacturing</div>
-    <div class="ir-cell-muted">Explainer</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">23 warnings</span>
-</div>
-    <div class="ir-cell-mono">28 Aug 2026</div>
-    <div>
-        <span class="ins-pill ins-pill--published">Published</span>
-
-    </div>
-    <div class="ir-cell-actions">
-        <a class="ir-btn" href="admin_insights_article_id_a5.html">Edit</a>
-    </div>
-</div>
-
-                    <div class="ir-row ins-row ins-row--published"
-     data-status="published" data-category="Industrial and IoT" data-format="Explainer" data-author="Jirapa K."
-     data-haystack="nordicsense opens a test cell on our lamphun campus nordicsense-test-cell-lamphun test engineering ">
-    <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_a6.html">
-        <span class="t">NordicSense opens a test cell on our Lamphun campus</span>
-        <span class="sub ir-cell-mono">/insights/nordicsense-test-cell-lamphun</span>
-    </a>
-    <div class="ir-cell-muted">Industrial and IoT</div>
-    <div class="ir-cell-muted">Explainer</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">25 warnings</span>
-</div>
-    <div class="ir-cell-mono">21 Aug 2026</div>
-    <div>
-        <span class="ins-pill ins-pill--published">Published</span>
-
-    </div>
-    <div class="ir-cell-actions">
-        <a class="ir-btn" href="admin_insights_article_id_a6.html">Edit</a>
-    </div>
-</div>
-
-                    <div class="ir-row ins-row ins-row--review"
+                    <div class="ir-row ins-row"
      data-status="review" data-category="PCBA and box build" data-format="Explainer" data-author="Hana Engineering Team"
+     data-group="review"
      data-haystack="humidity, warpage and the boards nobody wants in july humidity-warpage-pcb-assembly pcb warpage ">
     <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_a7.html">
         <span class="t">Humidity, warpage and the boards nobody wants in July</span>
-        <span class="sub ir-cell-mono">/insights/humidity-warpage-pcb-assembly</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/humidity-warpage-pcb-assembly">/insights/humidity-warpage-pcb-assembly</span>
     </a>
     <div class="ir-cell-muted">PCBA and box build</div>
     <div class="ir-cell-muted">Explainer</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">24 warnings</span>
+    <div>    <span class="ins-check-quiet">24 to review</span>
 </div>
-    <div class="ir-cell-mono">14 Aug 2026</div>
+    <div class="ins-date">
+        <span title="14 Aug 2026">14 Aug 2026</span>
+    </div>
     <div>
         <span class="ins-pill ins-pill--review">In review</span>
 
@@ -264,23 +161,145 @@
     <div class="ir-cell-actions">
             <form method="post" action="/admin/insights?id=a7&amp;handler=Approve">
                 <button type="submit" class="ir-btn ir-btn--go">Approve</button>
-            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEdIEQKtF169S3CHEQ8rHM8-E0bXVnop2t7ZsG9yP9aITXLjfre6iYzNVldm98sUl25RIdTCZwxzfn1i3r7NJ45SWUiJWBiW8GDCWqFZayYjU57EDJgrMTekWc5mlu9EmnWRXPuksNe3gaQA8W3pQo19G1FNwHQVjp_p1iO49rdjWQ" /></form>
-        <a class="ir-btn" href="admin_insights_article_id_a7.html">Edit</a>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEdUmhzh6zTNq__QduySOXI7Cg4UyNTrWGgXjgVBG_DFBTFD56MlXKVcyXTsPFwXm8E1x7eYyPv01zfClp46FDM-5l7p-7nHGhgYW1dHHKC0kb_jUhs95o1yOfSo9CxcUQpcLxVLKW-a8DoZkXdVY0RdeMxETobaDpDSfrwrlD4GFg" /></form>
     </div>
 </div>
 
-                    <div class="ir-row ins-row ins-row--draft"
+                    <div class="ins-grouphead" data-grouphead="rest">Everything else</div>
+                    <div class="ir-row ins-row"
+     data-status="draft" data-category="Optical and sensors" data-format="Explainer" data-author="Northlight SEO"
+     data-group="rest"
+     data-haystack="reading a photonics datasheet without getting burned reading-a-photonics-datasheet photonics datasheet ">
+    <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_a2.html">
+        <span class="t">Reading a photonics datasheet without getting burned</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/reading-a-photonics-datasheet">/insights/reading-a-photonics-datasheet</span>
+    </a>
+    <div class="ir-cell-muted">Optical and sensors</div>
+    <div class="ir-cell-muted">Explainer</div>
+    <div>    <span class="ins-check-quiet">23 to review</span>
+</div>
+    <div class="ins-date">
+        <span title="12 Sep 2026">12 Sep 2026</span>
+    </div>
+    <div>
+        <span class="ins-pill ins-pill--draft">Draft</span>
+
+    </div>
+    <div class="ir-cell-actions">
+            <form method="post" action="/admin/insights?id=a2&amp;handler=SendForReview">
+                <button type="submit" class="ir-btn">Send for review</button>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEdUmhzh6zTNq__QduySOXI7Cg4UyNTrWGgXjgVBG_DFBTFD56MlXKVcyXTsPFwXm8E1x7eYyPv01zfClp46FDM-5l7p-7nHGhgYW1dHHKC0kb_jUhs95o1yOfSo9CxcUQpcLxVLKW-a8DoZkXdVY0RdeMxETobaDpDSfrwrlD4GFg" /></form>
+    </div>
+</div>
+
+                    <div class="ir-row ins-row"
+     data-status="published" data-category="OSAT" data-format="Explainer" data-author="Jirapa K."
+     data-group="rest"
+     data-haystack="what changed in our supplier audits after the volterra recall supplier-audits-after-volterra supplier audit ">
+    <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_a3.html">
+        <span class="t">What changed in our supplier audits after the Volterra recall</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/supplier-audits-after-volterra">/insights/supplier-audits-after-volterra</span>
+    </a>
+    <div class="ir-cell-muted">OSAT</div>
+    <div class="ir-cell-muted">Explainer</div>
+    <div>    <span class="ins-check-quiet">23 to review</span>
+</div>
+    <div class="ins-date">
+        <span title="08 Sep 2026">08 Sep 2026</span>
+    </div>
+    <div>
+        <span class="ins-pill ins-pill--published">Published</span>
+
+    </div>
+    <div class="ir-cell-actions">
+    </div>
+</div>
+
+                    <div class="ir-row ins-row"
+     data-status="scheduled" data-category="PCBA and box build" data-format="Explainer" data-author="Northlight SEO"
+     data-group="rest"
+     data-haystack="five questions to ask before moving an smt line questions-before-moving-an-smt-line smt line relocation ">
+    <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_a4.html">
+        <span class="t">Five questions to ask before moving an SMT line</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/questions-before-moving-an-smt-line">/insights/questions-before-moving-an-smt-line</span>
+    </a>
+    <div class="ir-cell-muted">PCBA and box build</div>
+    <div class="ir-cell-muted">Explainer</div>
+    <div>    <span class="ins-check-quiet">25 to review</span>
+</div>
+    <div class="ins-date">
+        <span title="04 Sep 2026">04 Sep 2026</span>
+    </div>
+    <div>
+        <span class="ins-pill ins-pill--scheduled">Scheduled</span>
+
+            <span class="ins-golive">2026-09-22 09:00</span>
+    </div>
+    <div class="ir-cell-actions">
+    </div>
+</div>
+
+                    <div class="ir-row ins-row"
+     data-status="published" data-category="Automation and smart manufacturing" data-format="Explainer" data-author="Jirapa K."
+     data-group="rest"
+     data-haystack="scope 2 emissions at a contract manufacturer, honestly accounted scope-2-emissions-contract-manufacturing scope 2 emissions ">
+    <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_a5.html">
+        <span class="t">Scope 2 emissions at a contract manufacturer, honestly accounted</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/scope-2-emissions-contract-manufacturing">/insights/scope-2-emissions-contract-manufacturing</span>
+    </a>
+    <div class="ir-cell-muted">Automation and smart manufacturing</div>
+    <div class="ir-cell-muted">Explainer</div>
+    <div>    <span class="ins-check-quiet">23 to review</span>
+</div>
+    <div class="ins-date">
+        <span title="28 Aug 2026">28 Aug 2026</span>
+    </div>
+    <div>
+        <span class="ins-pill ins-pill--published">Published</span>
+
+    </div>
+    <div class="ir-cell-actions">
+    </div>
+</div>
+
+                    <div class="ir-row ins-row"
+     data-status="published" data-category="Industrial and IoT" data-format="Explainer" data-author="Jirapa K."
+     data-group="rest"
+     data-haystack="nordicsense opens a test cell on our lamphun campus nordicsense-test-cell-lamphun test engineering ">
+    <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_a6.html">
+        <span class="t">NordicSense opens a test cell on our Lamphun campus</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/nordicsense-test-cell-lamphun">/insights/nordicsense-test-cell-lamphun</span>
+    </a>
+    <div class="ir-cell-muted">Industrial and IoT</div>
+    <div class="ir-cell-muted">Explainer</div>
+    <div>    <span class="ins-check-quiet">25 to review</span>
+</div>
+    <div class="ins-date">
+        <span title="21 Aug 2026">21 Aug 2026</span>
+    </div>
+    <div>
+        <span class="ins-pill ins-pill--published">Published</span>
+
+    </div>
+    <div class="ir-cell-actions">
+    </div>
+</div>
+
+                    <div class="ir-row ins-row"
      data-status="draft" data-category="DFX and JDM" data-format="Explainer" data-author="Northlight SEO"
+     data-group="rest"
      data-haystack="a plain explanation of lead times in microelectronics lead-times-in-microelectronics component lead times ">
     <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_a8.html">
         <span class="t">A plain explanation of lead times in microelectronics</span>
-        <span class="sub ir-cell-mono">/insights/lead-times-in-microelectronics</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/lead-times-in-microelectronics">/insights/lead-times-in-microelectronics</span>
     </a>
     <div class="ir-cell-muted">DFX and JDM</div>
     <div class="ir-cell-muted">Explainer</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">25 warnings</span>
+    <div>    <span class="ins-check-quiet">25 to review</span>
 </div>
-    <div class="ir-cell-mono">06 Aug 2026</div>
+    <div class="ins-date">
+        <span title="06 Aug 2026">06 Aug 2026</span>
+    </div>
     <div>
         <span class="ins-pill ins-pill--draft">Draft</span>
 
@@ -288,29 +307,30 @@
     <div class="ir-cell-actions">
             <form method="post" action="/admin/insights?id=a8&amp;handler=SendForReview">
                 <button type="submit" class="ir-btn">Send for review</button>
-            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEdIEQKtF169S3CHEQ8rHM8-E0bXVnop2t7ZsG9yP9aITXLjfre6iYzNVldm98sUl25RIdTCZwxzfn1i3r7NJ45SWUiJWBiW8GDCWqFZayYjU57EDJgrMTekWc5mlu9EmnWRXPuksNe3gaQA8W3pQo19G1FNwHQVjp_p1iO49rdjWQ" /></form>
-        <a class="ir-btn" href="admin_insights_article_id_a8.html">Edit</a>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEdUmhzh6zTNq__QduySOXI7Cg4UyNTrWGgXjgVBG_DFBTFD56MlXKVcyXTsPFwXm8E1x7eYyPv01zfClp46FDM-5l7p-7nHGhgYW1dHHKC0kb_jUhs95o1yOfSo9CxcUQpcLxVLKW-a8DoZkXdVY0RdeMxETobaDpDSfrwrlD4GFg" /></form>
     </div>
 </div>
 
-                    <div class="ir-row ins-row ins-row--archived"
+                    <div class="ir-row ins-row"
      data-status="archived" data-category="Medical" data-format="Explainer" data-author="Jirapa K."
+     data-group="rest"
      data-haystack="why medical sensor builds move to southeast asia medical-sensor-builds-southeast-asia medical sensor manufacturing ">
     <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_a9.html">
         <span class="t">Why medical sensor builds move to Southeast Asia</span>
-        <span class="sub ir-cell-mono">/insights/medical-sensor-builds-southeast-asia</span>
+        <span class="sub ir-cell-mono ins-path" title="/insights/medical-sensor-builds-southeast-asia">/insights/medical-sensor-builds-southeast-asia</span>
     </a>
     <div class="ir-cell-muted">Medical</div>
     <div class="ir-cell-muted">Explainer</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">25 warnings</span>
+    <div>    <span class="ins-check-quiet">25 to review</span>
 </div>
-    <div class="ir-cell-mono">30 Jul 2026</div>
+    <div class="ins-date">
+        <span title="30 Jul 2026">30 Jul 2026</span>
+    </div>
     <div>
         <span class="ins-pill ins-pill--archived">Archived</span>
 
     </div>
     <div class="ir-cell-actions">
-        <a class="ir-btn" href="admin_insights_article_id_a9.html">Edit</a>
     </div>
 </div>
 
@@ -330,7 +350,7 @@
 
 
     <script src="js/hana-backgrounds.js?v=8nC7_kdiMF0u2FVPXnm6L1LANBstFtlLrqDYQ-rP7bs"></script>
-    <script src="js/insights-admin.js?v=sRWNdZVOEjHDzHsTeEGtNea8o60HmEdv6XrwX0aELv0"></script>
+    <script src="js/insights-admin.js?v=cpVJcYbtjACFE5-BbW1ZDZ2Jp2cBFRw6e0ZSGIfIWmE"></script>
 <script>
 (function () {
   var pages = ['admin_insights.html','admin_insights_tab_updates.html','admin_insights_article_id_u1.html','admin_insights_article_id_a1.html','admin_insights_article_new_update.html','admin_insights_article_new.html'];
