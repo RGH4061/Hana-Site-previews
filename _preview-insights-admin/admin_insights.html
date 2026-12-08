@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="css/section-nav.css" />
     <link rel="stylesheet" href="css/insights-admin.css" />
 </head>
-<body class="ir-body"><div id="pv-banner" style="position:sticky;top:0;z-index:999;background:#FFF4D6;border-bottom:1px solid #E6A817;padding:8px 16px;font:13px/1.4 Inter,system-ui,sans-serif;color:#3A2A00">Preview of the Insights admin (8 Dec 2026). Sample data. Buttons that save, approve or publish do nothing here, and the checklist does not recalculate. Only the Power GaN update and the flip chip article open.</div>
+<body class="ir-body"><div id="pv-banner" style="position:sticky;top:0;z-index:999;background:#FFF4D6;border-bottom:1px solid #E6A817;padding:8px 16px;font:13px/1.4 Inter,system-ui,sans-serif;color:#3A2A00">Preview of the Insights admin (8 Dec 2026). Sample data. Buttons that save, approve or publish do nothing here, and the checklist does not recalculate. Only the Power GaN update and the flip chip article open; other rows show a notice.</div>
 
     <header class="ir-topbar" data-hana-bg="flow">
     <div class="ir-brand">
@@ -35,11 +35,16 @@
 </header>
 
 
+    <nav class="ir-tabs" aria-label="Insights content">
+        <a class="ir-tab is-active" href="admin_insights.html">Articles <span class="ins-tabcount">9</span></a>
+        <a class="ir-tab" href="admin_insights_tab_updates.html">Industry updates <span class="ins-tabcount">6</span></a>
+    </nav>
+
     <div class="ins-statsbar">
         <div class="ins-statsbar-inner">
             <div class="ins-stat"><div class="v ins-stat--published">3</div><div class="l">Published</div></div>
             <div class="ins-stat"><div class="v ins-stat--review">2</div><div class="l">In review</div></div>
-            <div class="ins-stat"><div class="v ins-stat--draft">3</div><div class="l">Drafts</div></div>
+            <div class="ins-stat"><div class="v ins-stat--draft">2</div><div class="l">Drafts</div></div>
             <div class="ins-stat"><div class="v ins-stat--scheduled">1</div><div class="l">Scheduled</div></div>
         </div>
     </div>
@@ -97,9 +102,9 @@
 
 
         <div class="ir-listhead">
-            <h2>Insight articles</h2>
-            <div class="count" id="ins-count">10 articles</div>
-            <a class="ir-btn ir-btn--primary ins-newbtn" href="admin_insights_article_id_u1.html">+ New insight</a>
+            <h2>Articles</h2>
+            <div class="count" id="ins-count">9 articles</div>
+                <a class="ir-btn ir-btn--primary ins-newbtn" href="admin_insights_article_new.html">+ New article</a>
         </div>
 
         <div class="ir-listwrap">
@@ -108,30 +113,6 @@
                     <div>Article</div><div>Category</div><div>Format</div>
                     <div>Checks</div><div>Updated</div><div>Status</div><div></div>
                 </div>
-                    <div class="ir-row ins-row ins-row--draft"
-     data-status="draft" data-category="Power management" data-format="Industry update" data-author="Hana Engineering Team"
-     data-haystack="power gan market forecast: what the 2031 outlook means for packaging power-gan-market-forecast power gan market a market research report published in august 2026 projects the power gan market reaching $3.5bn by 2031, with automotive and data center power growing fastest.">
-    <a class="ir-cell-title ins-rowlink" href="admin_insights_article_id_u1.html">
-        <span class="t">Power GaN market forecast: what the 2031 outlook means for packaging</span>
-        <span class="sub ir-cell-mono">/insights/commentary/power-gan-market-forecast</span>
-    </a>
-    <div class="ir-cell-muted">Power management</div>
-    <div class="ir-cell-muted">Industry update</div>
-    <div><span class="ins-check-pill ins-check-pill--warn">20 warnings</span>
-</div>
-    <div class="ir-cell-mono">08 Oct 2026</div>
-    <div>
-        <span class="ins-pill ins-pill--draft">Draft</span>
-
-    </div>
-    <div class="ir-cell-actions">
-            <form method="post" action="/admin/insights?id=u1&amp;handler=SendForReview">
-                <button type="submit" class="ir-btn">Send for review</button>
-            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEekZ-fVDxgbR6CzBXqCN74gzRevU9EIzZnZOoqDvXtBWNhtLF_W8bjhuq6zIITJWrNKvPSffdpwP0gxK_oguj2XKFwql4TvX-s-mKKDI9Yl1wAkDNrRVMMMDsFBInwN1wgjPFQI2jgqc960j8nIrXKchZeKMB5FcAyU4MRAZrLjJA" /></form>
-        <a class="ir-btn" href="admin_insights_article_id_u1.html">Edit</a>
-    </div>
-</div>
-
                     <div class="ir-row ins-row ins-row--review"
      data-status="review" data-category="Microelectronic assembly" data-format="Explainer" data-author="Hana Engineering Team"
      data-haystack="flip chip or wire bond: how to choose flip-chip-or-wire-bond flip chip assembly flip chip shortens the thermal path and the footprint; wire bond stays cheaper and easier to rework. this sets out how to decide per part rather than per platform.">
@@ -151,7 +132,7 @@
     <div class="ir-cell-actions">
             <form method="post" action="/admin/insights?id=a1&amp;handler=Approve">
                 <button type="submit" class="ir-btn ir-btn--go">Approve</button>
-            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEekZ-fVDxgbR6CzBXqCN74gzRevU9EIzZnZOoqDvXtBWNhtLF_W8bjhuq6zIITJWrNKvPSffdpwP0gxK_oguj2XKFwql4TvX-s-mKKDI9Yl1wAkDNrRVMMMDsFBInwN1wgjPFQI2jgqc960j8nIrXKchZeKMB5FcAyU4MRAZrLjJA" /></form>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEdZa2-2PmErGuxsrKTSLJ3B48-5i9idAic9Yx-SpyqfacG2Flm7rgfwmo7YpyE1WTPx9h0L_FgLHIItVemb9cBTtApZ6ZIxdvQr9ZEizfUhPlGZxEy_rinDxDShnavioNaMx8VR4J3Ge4SnVrTTSF4CrtS7HogiBTzuOwGE1UDecw" /></form>
         <a class="ir-btn" href="admin_insights_article_id_a1.html">Edit</a>
     </div>
 </div>
@@ -175,7 +156,7 @@
     <div class="ir-cell-actions">
             <form method="post" action="/admin/insights?id=a2&amp;handler=SendForReview">
                 <button type="submit" class="ir-btn">Send for review</button>
-            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEekZ-fVDxgbR6CzBXqCN74gzRevU9EIzZnZOoqDvXtBWNhtLF_W8bjhuq6zIITJWrNKvPSffdpwP0gxK_oguj2XKFwql4TvX-s-mKKDI9Yl1wAkDNrRVMMMDsFBInwN1wgjPFQI2jgqc960j8nIrXKchZeKMB5FcAyU4MRAZrLjJA" /></form>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEdZa2-2PmErGuxsrKTSLJ3B48-5i9idAic9Yx-SpyqfacG2Flm7rgfwmo7YpyE1WTPx9h0L_FgLHIItVemb9cBTtApZ6ZIxdvQr9ZEizfUhPlGZxEy_rinDxDShnavioNaMx8VR4J3Ge4SnVrTTSF4CrtS7HogiBTzuOwGE1UDecw" /></form>
         <a class="ir-btn" href="admin_insights_article_id_a2.html">Edit</a>
     </div>
 </div>
@@ -284,7 +265,7 @@
     <div class="ir-cell-actions">
             <form method="post" action="/admin/insights?id=a7&amp;handler=Approve">
                 <button type="submit" class="ir-btn ir-btn--go">Approve</button>
-            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEekZ-fVDxgbR6CzBXqCN74gzRevU9EIzZnZOoqDvXtBWNhtLF_W8bjhuq6zIITJWrNKvPSffdpwP0gxK_oguj2XKFwql4TvX-s-mKKDI9Yl1wAkDNrRVMMMDsFBInwN1wgjPFQI2jgqc960j8nIrXKchZeKMB5FcAyU4MRAZrLjJA" /></form>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEdZa2-2PmErGuxsrKTSLJ3B48-5i9idAic9Yx-SpyqfacG2Flm7rgfwmo7YpyE1WTPx9h0L_FgLHIItVemb9cBTtApZ6ZIxdvQr9ZEizfUhPlGZxEy_rinDxDShnavioNaMx8VR4J3Ge4SnVrTTSF4CrtS7HogiBTzuOwGE1UDecw" /></form>
         <a class="ir-btn" href="admin_insights_article_id_a7.html">Edit</a>
     </div>
 </div>
@@ -308,7 +289,7 @@
     <div class="ir-cell-actions">
             <form method="post" action="/admin/insights?id=a8&amp;handler=SendForReview">
                 <button type="submit" class="ir-btn">Send for review</button>
-            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEekZ-fVDxgbR6CzBXqCN74gzRevU9EIzZnZOoqDvXtBWNhtLF_W8bjhuq6zIITJWrNKvPSffdpwP0gxK_oguj2XKFwql4TvX-s-mKKDI9Yl1wAkDNrRVMMMDsFBInwN1wgjPFQI2jgqc960j8nIrXKchZeKMB5FcAyU4MRAZrLjJA" /></form>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8LM5QICItlBNskEmKyasvEdZa2-2PmErGuxsrKTSLJ3B48-5i9idAic9Yx-SpyqfacG2Flm7rgfwmo7YpyE1WTPx9h0L_FgLHIItVemb9cBTtApZ6ZIxdvQr9ZEizfUhPlGZxEy_rinDxDShnavioNaMx8VR4J3Ge4SnVrTTSF4CrtS7HogiBTzuOwGE1UDecw" /></form>
         <a class="ir-btn" href="admin_insights_article_id_a8.html">Edit</a>
     </div>
 </div>
@@ -350,10 +331,10 @@
 
 
     <script src="js/hana-backgrounds.js?v=8nC7_kdiMF0u2FVPXnm6L1LANBstFtlLrqDYQ-rP7bs"></script>
-    <script src="js/insights-admin.js?v=FnWEXX3Jp7_decvasWf9yNKXt0-f3d412S-EY_ShSTo"></script>
+    <script src="js/insights-admin.js?v=sRWNdZVOEjHDzHsTeEGtNea8o60HmEdv6XrwX0aELv0"></script>
 <script>
 (function () {
-  var pages = ['admin_insights.html', 'admin_insights_article_id_u1.html', 'admin_insights_article_id_a1.html'];
+  var pages = ['admin_insights.html','admin_insights_tab_updates.html','admin_insights_article_id_u1.html','admin_insights_article_id_a1.html','admin_insights_article_new_update.html','admin_insights_article_new.html'];
   document.addEventListener('submit', function (e) {
     e.preventDefault();
     alert('Preview only: saving, approving and publishing need the live admin.');
