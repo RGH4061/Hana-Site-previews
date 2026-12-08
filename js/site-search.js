@@ -33,7 +33,7 @@
     "/locations/thailand/ayutthaya/": "locations-ayutthaya.html",
     "/locations/thailand/lamphun/": "locations-lamphun.html",
     "/locations/china/jiaxing/": "locations-jiaxing.html",
-    "/locations/cambodia/koh-kong/": "locations-koh-kong.html",
+    "/locations/cambodia/koh-kong/": "locations-cambodia.html",
     "/locations/usa/ohio/": "locations-ohio.html",
     "/investor-relations/investor-news": "investor-relations-news.html",
     "/investor-relations/group-structure-shareholders": "investor-relations-structure.html",
