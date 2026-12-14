@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Quarterly results (V2 prototype) — Hana Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600;800&amp;family=IBM+Plex+Mono:wght@500&amp;family=Noto+Sans+Thai:wght@400;600&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/_tokens.css" />
+<link rel="stylesheet" href="css/ir-admin.css" />
+<link rel="stylesheet" href="css/section-nav.css" />
+<style>
+  /* Prototype-only styles. Built from the export's tokens; nothing here is in IT's V1. */
+  .qr-v2 { background: #1F2A44; color: #fff; font-size: 12px; padding: 8px 24px; letter-spacing: .02em; }
+  .qr-v2 strong { font-weight: 600; }
+  .qr-wrap { max-width: 1080px; }
+  .qr-period { display: grid; grid-template-columns: 140px 140px 200px 1fr; gap: 18px; align-items: start; }
+  .qr-filed { font-family: var(--font-mono); font-size: 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; }
+  .qr-filed small { display: block; font-family: Inter, sans-serif; font-size: 11px; color: var(--ink-3); margin-top: 3px; }
+
+  .qr-docs { width: 100%; border-collapse: collapse; }
+  .qr-docs th { text-align: left; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding: 0 12px 10px 0; border-bottom: 1px solid var(--line); }
+  .qr-docs td { vertical-align: top; padding: 16px 12px 16px 0; border-bottom: 1px solid var(--line); }
+  .qr-docs tr:last-child td { border-bottom: 0; }
+  .qr-docs th:first-child, .qr-docs td:first-child { width: 170px; }
+  .qr-doc-name { font-weight: 600; font-size: 14px; color: var(--ink); }
+  .qr-doc-sect { font-size: 11px; color: var(--ink-3); margin-top: 4px; line-height: 1.4; }
+  .qr-cell { display: grid; gap: 6px; }
+  .qr-fmt { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; display: flex; gap: 6px; align-items: baseline; }
+  .qr-fmt code { font-family: inherit; color: var(--ink-2); background: var(--surface); border: 1px dashed var(--line); border-radius: 4px; padding: 1px 5px; }
+  .qr-use { border: 0; background: none; color: var(--hana-blue); font: 600 11px Inter, sans-serif; cursor: pointer; padding: 0; white-space: nowrap; }
+  .qr-use:hover { text-decoration: underline; }
+  .qr-file { display: flex; align-items: center; gap: 10px; border: 1px dashed var(--line); border-radius: 6px; padding: 8px 10px; font-size: 12.5px; color: var(--ink-3); cursor: pointer; background: #fff; }
+  .qr-file:hover { border-color: var(--hana-blue-soft); }
+  .qr-file.has-file { border-style: solid; color: var(--ink); }
+  .qr-file .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qr-file .id { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); white-space: nowrap; }
+  .qr-file input { display: none; }
+  .qr-flag { font-size: 11.5px; line-height: 1.45; border-radius: 5px; padding: 6px 9px; }
+  .qr-flag--fallback { background: var(--hana-blue-tint); color: var(--hana-blue-deep); }
+  .qr-flag--warn { background: #FFF6EF; color: #8A4A16; }
+  .qr-flag[hidden] { display: none; }
+  .th, .qr-docs td:nth-child(3) input { font-family: "Noto Sans Thai", Inter, sans-serif; }
+
+  .qr-tools { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .qr-tools .hint { font-size: 12px; color: var(--ink-3); }
+
+  .qr-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .qr-page { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .qr-page h4 { margin: 0; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); background: var(--surface); padding: 9px 14px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .qr-page .sect { font-size: 12px; font-weight: 600; color: var(--hana-blue-deep); padding: 12px 14px 4px; }
+  .qr-page .row { display: grid; grid-template-columns: 34px 1fr; gap: 8px; padding: 7px 14px; font-size: 13px; color: var(--ink); line-height: 1.4; }
+  .qr-page .row .ft { font: 600 9px var(--font-mono); color: var(--ink-3); border: 1px solid var(--line); border-radius: 3px; text-align: center; padding: 2px 0; height: fit-content; }
+  .qr-page .row.is-fallback { color: var(--hana-blue-deep); }
+  .qr-page .row.is-empty { color: #B42318; font-style: italic; }
+  .qr-page .yr { font: 500 11px var(--font-mono); color: var(--ink-3); padding: 10px 14px 12px; border-top: 1px solid var(--line); margin-top: 8px; }
+
+  @media (max-width: 860px) {
+    .qr-period, .qr-preview { grid-template-columns: 1fr; }
+    .qr-docs thead { display: none; }
+    .qr-docs, .qr-docs tbody, .qr-docs tr, .qr-docs td { display: block; width: auto !important; }
+    .qr-docs td { padding: 8px 0; border: 0; }
+    .qr-docs tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  }
+</style>
+</head>
+<body class="ir-body">
+<div class="qr-v2"><strong>V2 prototype, not in IT's V1.</strong> Static preview: nothing is saved or uploaded. Built 14 Dec 2026 for review.</div>
+
+<header class="ir-topbar">
+  <div class="ir-brand">
+    <img class="ir-logo" src="images/hana-logo-full.svg" alt="Hana Microelectronics Group" />
+    <span class="ir-divider"></span>
+    <h1 class="ir-title">Investor relations</h1>
+    <nav class="section-nav" aria-label="Admin sections">
+      <span class="section-nav__item">Tickets</span>
+      <span class="section-nav__item section-nav__item--current" aria-current="page">Investor relations</span>
+      <span class="section-nav__item">Job listings</span>
+      <span class="section-nav__item">Insights</span>
+    </nav>
+  </div>
+  <div class="ir-user"><span class="ir-user-dot"></span><span>IR team (sample login)</span></div>
+</header>
+
+<nav class="ir-tabs" aria-label="Investor relations sections">
+  <span class="ir-tab is-active">News</span>
+  <span class="ir-tab">Events</span>
+  <span class="ir-tab">Reports</span>
+  <span class="ir-tab">FAQ &amp; Presentations</span>
+</nav>
+
+<main class="ir-wrap">
+<div class="ir-form-wrap qr-wrap">
+  <div class="ir-form-head">
+    <h2>New quarterly results</h2>
+    <div class="sub">Creates the press release, financial statements and MD&amp;A as three News items</div>
+  </div>
+
+  <div class="ir-card">
+    <div class="ir-card-head"><h3>1 · Period</h3></div>
+    <div class="ir-card-body">
+      <div class="qr-period">
+        <div class="ir-field">
+          <label for="q">Quarter <span class="ir-req">*</span></label>
+          <select id="q" class="ir-input"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+        </div>
+        <div class="ir-field">
+          <label for="y">Year <span class="ir-req">*</span></label>
+          <input id="y" class="ir-input" type="number" value="2026" min="2000" max="2099" />
+        </div>
+        <div class="ir-field">
+          <label for="d">Release date <span class="ir-req">*</span></label>
+          <input id="d" class="ir-input" type="date" value="2026-11-11" />
+          <div class="ir-help">The date on the documents.</div>
+        </div>
+        <div class="ir-field">
+          <label>Filed under year <span class="ir-auto">Automatic</span></label>
+          <div class="qr-filed" id="filed">2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ir-card">
+    <div class="ir-card-head"><h3>2 · Documents</h3></div>
+    <div class="ir-card-body">
+      <div class="qr-tools">
+        <button type="button" class="ir-btn" id="useAll">Use house format for all titles</button>
+        <button type="button" class="ir-btn" id="clear">Clear example</button>
+        <span class="hint">Type each title, or use the house format shown under the field. File IDs are given when the items are saved.</span>
+      </div>
+      <table class="qr-docs">
+        <thead><tr><th>Document</th><th>English</th><th>ไทย (Thai)</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ir-card">
+    <div class="ir-card-head"><h3>3 · What the website will show</h3></div>
+    <div class="ir-card-body">
+      <div class="qr-preview">
+        <div class="qr-page"><h4>English page · Investor News</h4><div id="pvEn"></div></div>
+        <div class="qr-page th"><h4>Thai page · ข่าวนักลงทุน</h4><div id="pvTh"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ir-card">
+    <div class="ir-card-head"><h3>4 · Publishing</h3></div>
+    <div class="ir-card-body">
+      <div class="ir-formgrid">
+        <div class="ir-field">
+          <label for="at">Go live at <span class="ir-req">*</span></label>
+          <input id="at" class="ir-input" type="datetime-local" value="2026-11-11T17:30" />
+          <div class="ir-help">Thailand time (UTC+7). Set this to the time of the SET disclosure. All three items go live together.</div>
+        </div>
+      </div>
+    </div>
+    <div class="ir-card-foot">
+      <button type="button" class="ir-btn ir-btn--primary ir-btn--lg" id="go">Schedule 3 items</button>
+      <button type="button" class="ir-btn ir-btn--lg">Save as draft</button>
+      <span class="hint" id="goHint"></span>
+    </div>
+  </div>
+</div>
+</main>
+
+<script>
+(function () {
+  var ORD = ['', 'First', 'Second', 'Third', 'Fourth'];
+  var END_EN = ['', '31 March', '30 June', '30 September', '31 December'];
+  var END_TH = ['', '31 มีนาคม', '30 มิถุนายน', '30 กันยายน', '31 ธันวาคม'];
+  // Formats copied from the titles on the live Investor News page (Q3/2026 rows).
+  var DOCS = [
+    { key: 'press', name: 'Press release', sect: 'Press Releases & Financial News', sectTh: 'บทวิเคราะห์ผลการดำเนินงาน (Press Releases) และข้อมูลทางการเงิน',
+      en: function (q, y) { return 'Group Consolidated Results – Q' + q + '/' + y; },
+      th: function (q, y) { return 'บทวิเคราะห์ผลการดำเนินงาน ไตรมาสที่ ' + q + ' (สิ้นสุดวันที่ ' + END_TH[q] + ' ' + (y + 543) + ')'; } },
+    { key: 'fs', name: 'Financial statements', sect: 'Financial Information', sectTh: 'ข้อมูลทางการเงิน',
+      en: function (q, y) { return 'Financial Statements - Q' + q + '/' + y; },
+      th: function (q, y) { return 'งบการเงินไตรมาส ' + q + '/' + (y + 543); } },
+    { key: 'mdna', name: 'MD&A', sect: 'Financial Information', sectTh: 'ข้อมูลทางการเงิน',
+      en: function (q, y) { return 'Management’s Discussion and Analysis for the ' + ORD[q] + ' Quarter Ending ' + END_EN[q] + ' ' + y; },
+      th: function (q, y) { return 'คำอธิบายและวิเคราะห์ของฝ่ายจัดการ ไตรมาส ' + q + '/' + (y + 543) + ' สิ้นสุด ' + END_TH[q] + ' ' + (y + 543); } }
+  ];
+  // Example state: what IR might have done halfway through the Q3/2026 release.
+  var EXAMPLE = {
+    'press-en': ['Group Consolidated Results – Q3/2026', 'HANA_PR_Q3-2026_EN.pdf'],
+    'press-th': ['บทวิเคราะห์ผลการดำเนินงาน ไตรมาสที่ 3 (สิ้นสุดวันที่ 30 กันยายน 2569)', 'HANA_PR_Q3-2026_TH.pdf'],
+    'fs-en':    ['Financial Statements - Q3/2026', 'FS_Q3.pdf'],
+    'fs-th':    ['งบการเงินไตรมาส 3/2569', 'FS_Q3.pdf'],
+    'mdna-en':  ['Management’s Discussion and Analysis for the Third Quarter Ending 30 September 2025', 'MDA_Q3_2026_EN.pdf'],
+    'mdna-th':  ['', '']
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var Q = function () { return +$('q').value; }, Y = function () { return +$('y').value || 2026; };
+
+  // Build the six cells.
+  var tb = $('rows');
+  DOCS.forEach(function (d) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><div class="qr-doc-name">' + esc(d.name) + '</div><div class="qr-doc-sect">Shown under ' + esc(d.sect) + '</div></td>' +
+      ['en', 'th'].map(function (l) {
+        var id = d.key + '-' + l;
+        return '<td><div class="qr-cell">' +
+          '<input class="ir-input" id="t-' + id + '" aria-label="' + esc(d.name) + ' title (' + l.toUpperCase() + ')" placeholder="' + (l === 'en' ? 'Title on the English page' : 'หัวข้อบนหน้าภาษาไทย') + '" />' +
+          '<div class="qr-fmt"><span>Format: <code id="f-' + id + '"></code></span><button type="button" class="qr-use" data-use="' + id + '">Use</button></div>' +
+          '<label class="qr-file" id="fl-' + id + '"><span class="nm">Choose ' + (l === 'en' ? 'English' : 'Thai') + ' file…</span><span class="id"></span><input type="file" accept=".pdf" data-file="' + id + '" /></label>' +
+          '<div class="qr-flag qr-flag--warn" id="w-' + id + '" hidden></div>' +
+          (l === 'th' ? '<div class="qr-flag qr-flag--fallback" id="fb-' + d.key + '" hidden></div>' : '') +
+          '</div></td>';
+      }).join('');
+    tb.appendChild(tr);
+  });
+
+  var files = {};
+  function setFile(id, name) {
+    files[id] = name || '';
+    var el = $('fl-' + id);
+    el.classList.toggle('has-file', !!name);
+    el.querySelector('.nm').textContent = name || ('Choose ' + (id.slice(-2) === 'en' ? 'English' : 'Thai') + ' file…');
+    el.querySelector('.id').textContent = name ? 'ID on save' : '';
+  }
+  function fmt(d, l) { return d[l](Q(), Y()); }
+
+  function update() {
+    var q = Q(), y = Y();
+    // Filed-under year: results use the period's year, whatever the release date.
+    var rel = $('d').value ? +$('d').value.slice(0, 4) : y;
+    $('filed').innerHTML = y + (rel !== y ? '<small>Released in ' + rel + '. Results are filed under the period’s year.</small>' : '<small>The period’s year.</small>');
+
+    var en = [], th = [];
+    DOCS.forEach(function (d) {
+      ['en', 'th'].forEach(function (l) {
+        var id = d.key + '-' + l, t = $('t-' + id).value.trim();
+        $('f-' + id).textContent = fmt(d, l);
+        // Warn when the title names a different year (Thai years are Buddhist era, +543).
+        var w = $('w-' + id), want = l === 'en' ? y : y + 543, found = (t.match(/\b(19|20|25)\d{2}\b/g) || []).map(Number);
+        var off = found.filter(function (n) { return n !== want && !(l === 'th' && n === y); });
+        w.hidden = !off.length;
+        if (off.length) w.textContent = 'Title says ' + off[0] + ' but the period is Q' + q + '/' + (l === 'en' ? y : y + 543) + '. Check before publishing.';
+      });
+      var tEn = $('t-' + d.key + '-en').value.trim(), tTh = $('t-' + d.key + '-th').value.trim();
+      var fEn = files[d.key + '-en'], fTh = files[d.key + '-th'];
+      var fb = $('fb-' + d.key), fallback = !fTh && !!fEn;
+      fb.hidden = !fallback;
+      var thShown = (tTh || tEn || fmt(d, 'en')) + ' (ฉบับภาษาอังกฤษ)';
+      if (fallback) fb.textContent = 'No Thai file yet. The Thai page will show the English file as “' + thShown + '” until a Thai file is added.';
+      en.push({ sect: d.sect, t: tEn, ok: !!fEn });
+      th.push({ sect: d.sectTh, t: fTh ? tTh : (fallback ? thShown : tTh), ok: !!(fTh || fEn), fb: fallback });
+    });
+    $('pvEn').innerHTML = page(en, y, 'Not shown: no English file', 'Year ' + y + ' · count goes up by 3');
+    $('pvTh').innerHTML = page(th, y, 'ไม่แสดง: ยังไม่มีไฟล์', 'ปี ' + (y + 543) + ' · จำนวนเพิ่มขึ้น 3');
+
+    var missing = en.filter(function (r) { return !r.ok || !r.t; }).length;
+    $('go').disabled = missing > 0;
+    $('goHint').textContent = missing ? missing + ' English item' + (missing > 1 ? 's' : '') + ' still need a title and file' : 'All three go live at the time above';
+  }
+  function page(rows, y, emptyMsg, foot) {
+    var out = '', last = '';
+    rows.forEach(function (r) {
+      if (r.sect !== last) { out += '<div class="sect">' + esc(r.sect) + '</div>'; last = r.sect; }
+      var cls = !r.ok || !r.t ? ' is-empty' : (r.fb ? ' is-fallback' : '');
+      out += '<div class="row' + cls + '"><span class="ft">PDF</span><span>' + esc(r.ok && r.t ? r.t : (r.ok ? 'Title missing' : emptyMsg)) + '</span></div>';
+    });
+    return out + '<div class="yr">' + esc(foot) + '</div>';
+  }
+
+  function load(ex) {
+    Object.keys(EXAMPLE).forEach(function (id) {
+      $('t-' + id).value = ex ? EXAMPLE[id][0] : '';
+      setFile(id, ex ? EXAMPLE[id][1] : '');
+    });
+    update();
+  }
+
+  document.addEventListener('input', update);
+  document.addEventListener('change', function (e) {
+    var f = e.target.closest && e.target.closest('input[type=file]');
+    if (f && f.files.length) setFile(f.dataset.file, f.files[0].name);
+    update();
+  });
+  document.addEventListener('click', function (e) {
+    var u = e.target.closest('[data-use]');
+    if (u) { $('t-' + u.dataset.use).value = $('f-' + u.dataset.use).textContent; update(); }
+  });
+  $('useAll').onclick = function () {
+    DOCS.forEach(function (d) { ['en', 'th'].forEach(function (l) { $('t-' + d.key + '-' + l).value = fmt(d, l); }); });
+    update();
+  };
+  $('clear').onclick = function () { load(false); };
+  $('go').onclick = function () { $('goHint').textContent = 'Prototype only: nothing was saved.'; };
+  load(true);
+})();
+</script>
+</body>
+</html>
