@@ -77,6 +77,15 @@
     .qr-docs tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
   }
 </style>
+<script>
+  // Inside the IR Admin mockup's V2 tab: hide this page's own header, tabs and banner.
+  if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('qr-embed');
+</script>
+<style>
+  .qr-embed .qr-v2, .qr-embed .ir-topbar, .qr-embed .ir-tabs { display: none; }
+  .qr-embed body { background: transparent; }
+  .qr-embed .ir-wrap { padding-top: 18px; }
+</style>
 </head>
 <body class="ir-body">
 <div class="qr-v2"><strong>V2 prototype, not in IT's V1.</strong> Static preview: nothing is saved or uploaded. Built 14 Dec 2026 for review.</div>
