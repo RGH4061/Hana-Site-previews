@@ -201,7 +201,7 @@
     </div>
     <div class="ir-card-foot">
       <button type="button" class="ir-btn ir-btn--primary ir-btn--lg" id="go">Schedule 3 items</button>
-      <button type="button" class="ir-btn ir-btn--lg">Save as draft</button>
+      <button type="button" class="ir-btn ir-btn--lg" id="saveDraft">Save as draft</button>
       <span class="hint" id="goHint"></span>
     </div>
   </div>
@@ -437,6 +437,9 @@
     $('done').hidden = false;
     $('done').scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('goHint').textContent = 'Prototype only: nothing was saved.';
+  };
+  $('saveDraft').onclick = function () {
+    $('goHint').textContent = 'Saved as a draft set. The News list shows it as one row, “Q' + Q() + '/' + Y() + ' results · ' + docs.length + ' items”, until it is scheduled. (Prototype: nothing was saved.)';
   };
   $('again').onclick = function () { $('done').hidden = true; window.scrollTo({ top: 0, behavior: 'smooth' }); };
   $('nextPres').onclick = function () { this.textContent = 'Opens the presentation form with Q' + Q() + '/' + Y() + ' filled in (prototype)'; };
