@@ -69,6 +69,25 @@
   .ir-card-head { display: flex; justify-content: space-between; align-items: center; }
   [hidden] { display: none !important; }
   .ir-btn--primary:disabled { opacity: .45; cursor: not-allowed; }
+  .qr-drop { display: block; border: 1.5px dashed #B7C3D1; border-radius: 8px; background: #FBFCFE; padding: 16px 18px; margin-bottom: 14px; font-size: 13px; color: var(--ink-2); cursor: pointer; text-align: center; }
+  .qr-drop input { display: none; }
+  .qr-drop .lnk { color: var(--hana-blue); font-weight: 600; }
+  .qr-drop .sub { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 4px; }
+  .qr-drop.is-over { border-color: var(--hana-blue); background: var(--hana-blue-tint); }
+  .qr-dropres { font-size: 12.5px; line-height: 1.5; border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; background: #EEF7F1; color: #0A5C30; }
+  .qr-dropres.has-left { background: #FFF6EF; color: #8A4A16; }
+  .qr-dropres ul { margin: 4px 0 0 18px; padding: 0; }
+  .qr-file.from-drop { box-shadow: 0 0 0 2px #CDEBD8; }
+  .qr-exists { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; line-height: 1.5; border-radius: 6px; padding: 10px 12px; background: #FFF6EF; color: #8A4A16; border-left: 3px solid var(--warm-accent); }
+  .qr-exists strong { font-weight: 600; }
+  .qr-done .ir-card-head { background: #EEF7F1; }
+  .qr-done h3 { color: #0A5C30 !important; }
+  .qr-donetab { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .qr-donetab th { text-align: left; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding: 0 10px 8px 0; border-bottom: 1px solid var(--line); }
+  .qr-donetab td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .qr-donetab .idc { font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+  .qr-donetab .fb { color: #8A5A00; font-size: 11.5px; }
+  .qr-donenext { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; font-size: 12.5px; color: var(--ink-3); }
   @media (max-width: 860px) {
     .qr-period, .qr-preview { grid-template-columns: 1fr; }
     .qr-docs thead { display: none; }
@@ -125,7 +144,7 @@
       <div class="qr-period">
         <div class="ir-field">
           <label for="q">Quarter <span class="ir-req">*</span></label>
-          <select id="q" class="ir-input"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+          <select id="q" class="ir-input"><option>1</option><option>2</option><option>3</option><option selected>4</option></select>
         </div>
         <div class="ir-field">
           <label for="y">Year <span class="ir-req">*</span></label>
@@ -133,7 +152,7 @@
         </div>
         <div class="ir-field">
           <label for="d">Release date <span class="ir-req">*</span></label>
-          <input id="d" class="ir-input" type="date" value="2026-11-11" />
+          <input id="d" class="ir-input" type="date" value="2027-02-24" />
           <div class="ir-help">The date on the documents.</div>
         </div>
         <div class="ir-field">
@@ -141,6 +160,7 @@
           <div class="qr-filed" id="filed">2026</div>
         </div>
       </div>
+      <div class="qr-exists" id="exists" hidden></div>
     </div>
   </div>
 
@@ -152,6 +172,12 @@
         <button type="button" class="ir-btn" id="clear">Clear example</button>
         <span class="hint">Type each title, or use the house format shown under the field. File IDs are given when the items are saved.</span>
       </div>
+      <label class="qr-drop" id="drop">
+        <input type="file" id="dropInput" accept=".pdf" multiple />
+        <strong>Drop all the files here</strong> or <span class="lnk">choose several at once</span>
+        <span class="sub">Each file goes into its slot from its name (English or Thai; press release, statements or MD&amp;A). Check the result before scheduling.</span>
+      </label>
+      <div class="qr-dropres" id="dropRes" hidden></div>
       <table class="qr-docs">
         <thead><tr><th>Document</th><th>English</th><th>ไทย (Thai)</th></tr></thead>
         <tbody id="rows"></tbody>
@@ -183,8 +209,8 @@
       <div class="ir-formgrid">
         <div class="ir-field">
           <label for="at">Go live at <span class="ir-req">*</span></label>
-          <input id="at" class="ir-input" type="datetime-local" value="2026-11-11T17:30" />
-          <div class="ir-help">Thailand time (UTC+7). Set this to the time of the SET disclosure. All items go live together.</div>
+          <input id="at" class="ir-input" type="datetime-local" value="2027-02-24T17:30" />
+          <div class="ir-help">Thailand time (UTC+7). Enter the date and time of the SET disclosure. All items go live together.</div>
         </div>
       </div>
     </div>
@@ -192,6 +218,19 @@
       <button type="button" class="ir-btn ir-btn--primary ir-btn--lg" id="go">Schedule 3 items</button>
       <button type="button" class="ir-btn ir-btn--lg">Save as draft</button>
       <span class="hint" id="goHint"></span>
+    </div>
+  </div>
+
+  <div class="ir-card qr-done" id="done" hidden>
+    <div class="ir-card-head"><h3 id="doneHead">Scheduled</h3></div>
+    <div class="ir-card-body">
+      <table class="qr-donetab"><thead><tr><th>Item</th><th>Section</th><th>English file</th><th>Thai file</th></tr></thead><tbody id="doneRows"></tbody></table>
+      <div class="qr-donenext">
+        <span>Next for this quarter:</span>
+        <button type="button" class="ir-btn" id="nextPres">+ Add the Opportunity Day presentation</button>
+        <button type="button" class="ir-btn" id="nextList">Go to the News list</button>
+        <button type="button" class="ir-btn" id="again">Edit these items</button>
+      </div>
     </div>
   </div>
 </div>
@@ -227,13 +266,18 @@
       th: function (q, y) { return 'คำอธิบายและวิเคราะห์ของฝ่ายจัดการ ประจำปี ' + (y + 543); } }
   };
   var EXAMPLE = {
-    'press-en': ['Group Consolidated Results – Q3/2026', 'HANA_PR_Q3-2026_EN.pdf'],
-    'press-th': ['บทวิเคราะห์ผลการดำเนินงาน ไตรมาสที่ 3 (สิ้นสุดวันที่ 30 กันยายน 2569)', 'HANA_PR_Q3-2026_TH.pdf'],
-    'fs-en':    ['Financial Statements - Q3/2026', 'FS_Q3.pdf'],
-    'fs-th':    ['งบการเงินไตรมาส 3/2569', 'FS_Q3.pdf'],
-    'mdna-en':  ['Management’s Discussion and Analysis for the Third Quarter Ending 30 September 2025', 'MDA_Q3_2026_EN.pdf'],
+    'press-en': ['Group Consolidated Results – Q4/2026', 'HANA_PR_Q4-2026_EN.pdf'],
+    'press-th': ['บทวิเคราะห์ผลการดำเนินงาน ไตรมาสที่ 4 (สิ้นสุดวันที่ 31 ธันวาคม 2569)', 'HANA_PR_Q4-2026_TH.pdf'],
+    'fs-en':    ['Financial Statements - FY2026', 'FS_FY2026.pdf'],
+    'fs-th':    ['งบการเงินประจำปี 2569', 'FS_FY2026.pdf'],
+    'mdna-en':  ['Management’s Discussion and Analysis for the Fourth Quarter Ending 31 December 2025', 'MDA_Q4_2026_EN.pdf'],
     'mdna-th':  ['', '']
   };
+  // Quarters already on the website (V2 reads this from the published items).
+  var PUBLISHED = { '1/2026': '14 May 2026', '2/2026': '12 Aug 2026', '3/2026': '11 Nov 2026',
+    '1/2025': '14 May 2025', '2/2025': '13 Aug 2025', '3/2025': '12 Nov 2025', '4/2025': '25 Feb 2026',
+    '4/2024': '26 Feb 2025', '3/2024': '13 Nov 2024' };
+
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var Q = function () { return +$('q').value; }, Y = function () { return +$('y').value || 2026; };
@@ -314,7 +358,7 @@
       var fb = $('fb-' + d.key), fallback = !fTh && !!fEn;
       fb.hidden = !fallback;
       var thShown = (tTh || tEn || fmt(d, 'en')) + ' (ฉบับภาษาอังกฤษ)';
-      if (fallback) fb.textContent = 'No Thai file yet. The Thai page will show the English file as “' + thShown + '” until a Thai file is added.';
+      if (fallback) fb.textContent = 'No Thai file yet. The Thai page will show the English file as “' + thShown + '” until a Thai file is added. The item is flagged “Thai file to follow” in the News list until then.';
       var s = sectOf(d);
       en.push({ s: s, t: tEn, ok: !!fEn });
       th.push({ s: s, t: fTh ? tTh : (fallback ? thShown : tTh), ok: !!(fTh || fEn), fb: fallback });
@@ -324,10 +368,14 @@
     $('pvTh').innerHTML = page(th, 'th', 'ไม่แสดง: ยังไม่มีไฟล์', 'ปี ' + (y + 543) + ' · จำนวนเพิ่มขึ้น ' + n);
     $('docCount').textContent = n + ' documents · ' + (n - 3 > 0 ? (n - 3) + ' added' : 'standard set');
 
+    var pk = q + '/' + y, ex = $('exists');
+    ex.hidden = !PUBLISHED[pk];
+    if (PUBLISHED[pk]) ex.innerHTML = '<span><strong>Q' + q + '/' + y + ' is already on the website</strong> (published ' + PUBLISHED[pk] + '). Scheduling again would add a second set of rows. To change a file or title, open the existing items.</span><button type="button" class="ir-btn" id="openExisting">Open the Q' + q + '/' + y + ' items</button>';
     var missing = en.filter(function (r) { return !r.ok || !r.t; }).length;
-    $('go').disabled = missing > 0;
+    var noTime = !$('at').value;
+    $('go').disabled = missing > 0 || noTime || !!PUBLISHED[pk];
     $('go').textContent = 'Schedule ' + n + ' items';
-    $('goHint').textContent = missing ? missing + ' English item' + (missing > 1 ? 's' : '') + ' still need a title and file' : 'All ' + n + ' go live at the time above';
+    $('goHint').textContent = PUBLISHED[pk] ? 'This quarter is already published' : missing ? missing + ' English item' + (missing > 1 ? 's' : '') + ' still need a title and file' : noTime ? 'Enter the go-live date and time' : 'All ' + n + ' go live at the time above';
   }
   function page(rows, l, emptyMsg, foot) {
     var out = '';
@@ -353,6 +401,8 @@
       $('t-' + id).value = ex ? EXAMPLE[id][0] : '';
       setFile(id, ex ? EXAMPLE[id][1] : '');
     });
+    $('at').value = ex ? '2027-02-24T17:30' : '';
+    $('dropRes').hidden = true; $('done').hidden = true;
     update();
   }
 
@@ -387,7 +437,74 @@
     update();
   };
   $('clear').onclick = function () { load(false); };
-  $('go').onclick = function () { $('goHint').textContent = 'Prototype only: nothing was saved.'; };
+  // ── Drop all files: place each file from its name ──
+  function langOf(n) {
+    if (/[฀-๿]/.test(n) || /(^|[^a-z])(th|tha|thai)([^a-z]|$)/i.test(n)) return 'th';
+    if (/(^|[^a-z])(en|eng|english)([^a-z]|$)/i.test(n)) return 'en';
+    return '';
+  }
+  function kindOf(n) {
+    var fy = /(^|[^a-z])(fy|year|annual)|ประจำปี/i.test(n);
+    if (/md.?a|(^|[^a-z])mda|discussion|คำอธิบาย/i.test(n)) return fy && Q() === 4 && !/q4/i.test(n) ? 'fymdna' : 'mdna';
+    if (/(^|[^a-z])fs([^a-z]|$)|statement|งบการเงิน/i.test(n)) return 'fs';
+    if (/(^|[^a-z])pr([^a-z]|$)|press|result|ผลการดำเนินงาน/i.test(n)) return fy && Q() === 4 && !/q4/i.test(n) ? 'fypress' : 'press';
+    return '';
+  }
+  function placeFiles(list) {
+    var placed = [], left = [];
+    list.forEach(function (n) {
+      var l = langOf(n), k = kindOf(n);
+      if (!l || !k) { left.push(n); return; }
+      var d = docs.filter(function (x) { return x.preset === k; })[0];
+      if (!d && (k === 'fypress' || k === 'fymdna')) { d = addRow('x' + (++extraN), k, false); }
+      if (!d) { left.push(n); return; }
+      var id = d.key + '-' + l;
+      setFile(id, n);
+      $('fl-' + id).classList.add('from-drop');
+      placed.push(n + ' → ' + PRESETS[k].name + ', ' + (l === 'en' ? 'English' : 'Thai'));
+    });
+    var r = $('dropRes');
+    r.hidden = false;
+    r.classList.toggle('has-left', left.length > 0);
+    r.innerHTML = '<strong>' + placed.length + ' of ' + list.length + ' files placed.</strong> Check each slot.' +
+      (placed.length ? '<ul>' + placed.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
+      (left.length ? '<div style="margin-top:6px"><strong>Not placed</strong> (choose their slots by hand): ' + left.map(esc).join(', ') + '</div>' : '');
+    update();
+  }
+  var drop = $('drop');
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('is-over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('is-over'); }); });
+  drop.addEventListener('drop', function (e) {
+    placeFiles([].map.call(e.dataTransfer.files, function (f) { return f.name; }));
+  });
+  $('dropInput').addEventListener('change', function (e) {
+    e.stopPropagation();
+    placeFiles([].map.call(e.target.files, function (f) { return f.name; }));
+  });
+  window.qrPlaceFiles = placeFiles; // for testing the matching without real files
+
+  // ── Confirmation after scheduling ──
+  var nextId = 6201;
+  $('go').onclick = function () {
+    var at = new Date($('at').value);
+    var when = at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' + $('at').value.slice(11, 16);
+    $('doneHead').textContent = docs.length + ' items scheduled for ' + when + ' (Thailand time)';
+    $('doneRows').innerHTML = docs.map(function (d) {
+      var en = $('t-' + d.key + '-en').value.trim(), fTh = files[d.key + '-th'];
+      var enId = nextId++, thCell = fTh ? '<span class="idc">File ID ' + (nextId++) + '</span>' : '<span class="fb">Thai file to follow · shows English file ' + enId + '</span>';
+      return '<tr><td>' + esc(en) + '</td><td>' + esc(SECTS[sectOf(d)].en) + '</td><td class="idc">File ID ' + enId + '</td><td>' + thCell + '</td></tr>';
+    }).join('');
+    $('nextPres').textContent = '+ Add the Q' + Q() + '/' + Y() + ' Opportunity Day presentation';
+    $('done').hidden = false;
+    $('done').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('goHint').textContent = 'Prototype only: nothing was saved.';
+  };
+  $('again').onclick = function () { $('done').hidden = true; window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  $('nextPres').onclick = function () { this.textContent = 'Opens the presentation form with Q' + Q() + '/' + Y() + ' filled in (prototype)'; };
+  $('nextList').onclick = function () { this.textContent = 'Opens the News list (prototype)'; };
+  document.addEventListener('click', function (e) {
+    if (e.target.id === 'openExisting') e.target.textContent = 'Opens the published items (prototype)';
+  });
   load(true);
 })();
 </script>
