@@ -69,15 +69,6 @@
   .ir-card-head { display: flex; justify-content: space-between; align-items: center; }
   [hidden] { display: none !important; }
   .ir-btn--primary:disabled { opacity: .45; cursor: not-allowed; }
-  .qr-drop { display: block; border: 1.5px dashed #B7C3D1; border-radius: 8px; background: #FBFCFE; padding: 16px 18px; margin-bottom: 14px; font-size: 13px; color: var(--ink-2); cursor: pointer; text-align: center; }
-  .qr-drop input { display: none; }
-  .qr-drop .lnk { color: var(--hana-blue); font-weight: 600; }
-  .qr-drop .sub { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 4px; }
-  .qr-drop.is-over { border-color: var(--hana-blue); background: var(--hana-blue-tint); }
-  .qr-dropres { font-size: 12.5px; line-height: 1.5; border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; background: #EEF7F1; color: #0A5C30; }
-  .qr-dropres.has-left { background: #FFF6EF; color: #8A4A16; }
-  .qr-dropres ul { margin: 4px 0 0 18px; padding: 0; }
-  .qr-file.from-drop { box-shadow: 0 0 0 2px #CDEBD8; }
   .qr-exists { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; line-height: 1.5; border-radius: 6px; padding: 10px 12px; background: #FFF6EF; color: #8A4A16; border-left: 3px solid var(--warm-accent); }
   .qr-exists strong { font-weight: 600; }
   .qr-done .ir-card-head { background: #EEF7F1; }
@@ -172,12 +163,6 @@
         <button type="button" class="ir-btn" id="clear">Clear example</button>
         <span class="hint">Type each title, or use the house format shown under the field. File IDs are given when the items are saved.</span>
       </div>
-      <label class="qr-drop" id="drop">
-        <input type="file" id="dropInput" accept=".pdf" multiple />
-        <strong>Drop all the files here</strong> or <span class="lnk">choose several at once</span>
-        <span class="sub">Each file goes into its slot from its name (English or Thai; press release, statements or MD&amp;A). Check the result before scheduling.</span>
-      </label>
-      <div class="qr-dropres" id="dropRes" hidden></div>
       <table class="qr-docs">
         <thead><tr><th>Document</th><th>English</th><th>ไทย (Thai)</th></tr></thead>
         <tbody id="rows"></tbody>
@@ -402,7 +387,7 @@
       setFile(id, ex ? EXAMPLE[id][1] : '');
     });
     $('at').value = ex ? '2027-02-24T17:30' : '';
-    $('dropRes').hidden = true; $('done').hidden = true;
+    $('done').hidden = true;
     update();
   }
 
@@ -437,52 +422,6 @@
     update();
   };
   $('clear').onclick = function () { load(false); };
-  // ── Drop all files: place each file from its name ──
-  function langOf(n) {
-    if (/[฀-๿]/.test(n) || /(^|[^a-z])(th|tha|thai)([^a-z]|$)/i.test(n)) return 'th';
-    if (/(^|[^a-z])(en|eng|english)([^a-z]|$)/i.test(n)) return 'en';
-    return '';
-  }
-  function kindOf(n) {
-    var fy = /(^|[^a-z])(fy|year|annual)|ประจำปี/i.test(n);
-    if (/md.?a|(^|[^a-z])mda|discussion|คำอธิบาย/i.test(n)) return fy && Q() === 4 && !/q4/i.test(n) ? 'fymdna' : 'mdna';
-    if (/(^|[^a-z])fs([^a-z]|$)|statement|งบการเงิน/i.test(n)) return 'fs';
-    if (/(^|[^a-z])pr([^a-z]|$)|press|result|ผลการดำเนินงาน/i.test(n)) return fy && Q() === 4 && !/q4/i.test(n) ? 'fypress' : 'press';
-    return '';
-  }
-  function placeFiles(list) {
-    var placed = [], left = [];
-    list.forEach(function (n) {
-      var l = langOf(n), k = kindOf(n);
-      if (!l || !k) { left.push(n); return; }
-      var d = docs.filter(function (x) { return x.preset === k; })[0];
-      if (!d && (k === 'fypress' || k === 'fymdna')) { d = addRow('x' + (++extraN), k, false); }
-      if (!d) { left.push(n); return; }
-      var id = d.key + '-' + l;
-      setFile(id, n);
-      $('fl-' + id).classList.add('from-drop');
-      placed.push(n + ' → ' + PRESETS[k].name + ', ' + (l === 'en' ? 'English' : 'Thai'));
-    });
-    var r = $('dropRes');
-    r.hidden = false;
-    r.classList.toggle('has-left', left.length > 0);
-    r.innerHTML = '<strong>' + placed.length + ' of ' + list.length + ' files placed.</strong> Check each slot.' +
-      (placed.length ? '<ul>' + placed.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
-      (left.length ? '<div style="margin-top:6px"><strong>Not placed</strong> (choose their slots by hand): ' + left.map(esc).join(', ') + '</div>' : '');
-    update();
-  }
-  var drop = $('drop');
-  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('is-over'); }); });
-  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('is-over'); }); });
-  drop.addEventListener('drop', function (e) {
-    placeFiles([].map.call(e.dataTransfer.files, function (f) { return f.name; }));
-  });
-  $('dropInput').addEventListener('change', function (e) {
-    e.stopPropagation();
-    placeFiles([].map.call(e.target.files, function (f) { return f.name; }));
-  });
-  window.qrPlaceFiles = placeFiles; // for testing the matching without real files
-
   // ── Confirmation after scheduling ──
   var nextId = 6201;
   $('go').onclick = function () {
