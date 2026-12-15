@@ -27,7 +27,7 @@
     <script src="js/vendor/lucide.min.js"></script>
 
     
-    <link rel="stylesheet" href="css/careers-apply.css" />
+    <link rel="stylesheet" href="css/careers-apply.css?v=A9aTzxQjT-tnQ_734QoDiSIwcM0exE8AGHxQLN9SeKE" />
 
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Corporation","@id":"https://www.hanagroup.com/#organization","name":"Hana Microelectronics","url":"https://www.hanagroup.com/"},{"@type":"WebSite","@id":"https://www.hanagroup.com/#website","url":"https://www.hanagroup.com/","name":"Hana Microelectronics","publisher":{"@id":"https://www.hanagroup.com/#organization"},"inLanguage":["en","th"]},{"@type":"BreadcrumbList","@id":"https://www.hanagroup.com/careers/apply#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.hanagroup.com/"},{"@type":"ListItem","position":2,"name":"Careers","item":"https://www.hanagroup.com/careers"},{"@type":"ListItem","position":3,"name":"Application Form","item":"https://www.hanagroup.com/careers/apply"}]},{"@type":"WebPage","@id":"https://www.hanagroup.com/careers/apply#webpage","url":"https://www.hanagroup.com/careers/apply","name":"Apply","description":"Apply for a role at Hana Microelectronics.","inLanguage":"en","isPartOf":{"@id":"https://www.hanagroup.com/#website"},"publisher":{"@id":"https://www.hanagroup.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://www.hanagroup.com/images/photos/hp-hero-poster.webp"},"breadcrumb":{"@id":"https://www.hanagroup.com/careers/apply#breadcrumb"}}]}</script>
 </head>
@@ -812,12 +812,29 @@
 
   </form>
 
-  <!-- ── Success state ── -->
+  <!-- ── Success state: HR's auto-acknowledgment (templates of 11 Dec 2026), English then Thai.
+       js/careers-apply.js fills the name and the recruitment contact of the chosen location;
+       js/careers-role.js fills the role. ── -->
   <div class="form-success" id="form-success">
     <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
     <h2>Application received</h2>
-    <p>Thank you for applying to Hana. Our HR team in Bangkok will review your application and respond within 10 working days.</p>
-    <div class="ref">Reference: <strong>HNA-AYT-ENG-042</strong></div>
+
+    <div class="ack-letter">
+      <div class="ack-lang">
+        <p>Hello <span data-ack-name></span>,</p>
+        <p>We have received your application<span data-role-line hidden> for the position of <strong data-role-title></strong></span>. You can read more about us on <a href="careers.html">Hana Careers</a>. Please note that only short-listed candidates are contacted, and we consider each application carefully.</p>
+        <p>If you have any questions, you are welcome to contact our recruitment team<span data-ack-tel-wrap> on <span class="ack-contact" data-ack-tel></span></span>, or by email at <a class="ack-contact" data-ack-email></a>.</p>
+        <p>Best regards,<br>HR Recruitment Team<span data-ack-plant></span></p>
+      </div>
+      <hr>
+      <div class="ack-lang thai" lang="th">
+        <p>เรียน คุณ <span data-ack-name-th></span></p>
+        <p>ทางบริษัทฯ ได้รับใบสมัครของคุณ<span data-role-line hidden>ในตำแหน่ง <strong data-role-title></strong> </span>เรียบร้อยแล้ว และคุณสามารถอ่านข้อมูลเพิ่มเติมเกี่ยวกับบริษัทฯ ของเราได้ที่ <a href="th/careers.html">Hana Careers</a> โปรดทราบว่าหลังจากที่บริษัทฯ ได้พิจารณาใบสมัครทั้งหมดอย่างถี่ถ้วนแล้ว จะดำเนินการติดต่อเฉพาะผู้สมัครที่ผ่านการคัดเลือกในเบื้องต้นเท่านั้น</p>
+        <p>หากมีข้อสงสัยประการใด กรุณาติดต่อฝ่ายสรรหาบุคลากร<span data-ack-tel-wrap>ได้ที่ <span class="ack-contact" data-ack-tel></span> </span>หรืออีเมล <a class="ack-contact" data-ack-email></a></p>
+        <p>ขอแสดงความนับถือ<br>ฝ่ายสรรหาบุคลากร</p>
+      </div>
+    </div>
+
     <div class="action-row" style="justify-content:center;">
       <a href="careers.html#open-roles" class="btn-submit" style="text-decoration:none;">View more roles →</a>
     </div>
@@ -826,6 +843,7 @@
 </div>
 
 <script type="application/json" id="careers-jobs">{"sqe-jiaxing":{"title":"Supplier Quality Engineer (SQE)","location":"Jiaxing, China","plant":"jiaxing","url":"careers-jobs-sqe-jiaxing.html"},"pre-assembly-engineer-ayutthaya":{"title":"Pre-Assembly Engineer","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-pre-assembly-engineer-ayutthaya.html"},"project-program-management-senior-engineer-ayutthaya":{"title":"Project and Program Management Senior Engineer","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-project-program-management-senior-engineer-ayutthaya.html"},"process-engineer-fol-eol-ayutthaya":{"title":"Process Engineer (Front-of-Line and End-of-Line)","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-process-engineer-fol-eol-ayutthaya.html"},"hr-senior-manager-ayutthaya":{"title":"Human Resources Senior Manager","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-hr-senior-manager-ayutthaya.html"},"swr-engineer-ayutthaya":{"title":"Special Work Request (SWR) Engineer","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-swr-engineer-ayutthaya.html"},"test-engineer-senior-ayutthaya":{"title":"Test Engineer / Senior Test Engineer","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-test-engineer-senior-ayutthaya.html"},"npi-engineer-ayutthaya":{"title":"New Product Introduction (NPI) Engineer","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-npi-engineer-ayutthaya.html"},"customer-service-engineer-lamphun":{"title":"Customer Service Engineer / Customer Service Officer","location":"Lamphun, Thailand","plant":"lamphun","url":"careers-jobs-customer-service-engineer-lamphun.html"},"product-process-engineer-lamphun":{"title":"Product/Process Engineer","location":"Lamphun, Thailand","plant":"lamphun","url":"careers-jobs-product-process-engineer-lamphun.html"},"planner-lamphun":{"title":"Planner","location":"Lamphun, Thailand","plant":"lamphun","url":"careers-jobs-planner-lamphun.html"},"test-engineer-lamphun":{"title":"Test Engineer","location":"Lamphun, Thailand","plant":"lamphun","url":"careers-jobs-test-engineer-lamphun.html"},"procurement-engineer-lamphun":{"title":"Procurement Engineer","location":"Lamphun, Thailand","plant":"lamphun","url":"careers-jobs-procurement-engineer-lamphun.html"},"internal-audit-engineer-lamphun":{"title":"Internal Audit Engineer","location":"Lamphun, Thailand","plant":"lamphun","url":"careers-jobs-internal-audit-engineer-lamphun.html"},"production-supervisor-lamphun":{"title":"Production Supervisor","location":"Lamphun, Thailand","plant":"lamphun","url":"careers-jobs-production-supervisor-lamphun.html"},"test-technician-lamphun":{"title":"Test Technician","location":"Lamphun, Thailand","plant":"lamphun","url":"careers-jobs-test-technician-lamphun.html"},"technical-assistant-lamphun":{"title":"Technical Assistant","location":"Lamphun, Thailand","plant":"lamphun","url":"careers-jobs-technical-assistant-lamphun.html"},"smt-sourcing-purchasing-manager-ayutthaya":{"title":"SMT Sourcing and Purchasing Section Manager","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-smt-sourcing-purchasing-manager-ayutthaya.html"},"test-engineer-ayutthaya":{"title":"Test Engineer","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-test-engineer-ayutthaya.html"},"production-supervisor-ayutthaya":{"title":"Production Supervisor / Senior Production Supervisor","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-production-supervisor-ayutthaya.html"},"design-engineer-ayutthaya":{"title":"Design Engineer","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-design-engineer-ayutthaya.html"},"business-development-customer-support-ayutthaya":{"title":"Business Development and Customer Support Staff","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-business-development-customer-support-ayutthaya.html"},"principal-engineer-ayutthaya":{"title":"Principal Engineer (Manager Level): Flip-Chip, Power Packaging or SMT","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-principal-engineer-ayutthaya.html"},"smt-planner-ayutthaya":{"title":"SMT Production Control and Material Control Planner / Senior Planner","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-smt-planner-ayutthaya.html"},"smt-pcb-test-engineer-ayutthaya":{"title":"SMT and PCB Test Engineer / Senior Engineer","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-smt-pcb-test-engineer-ayutthaya.html"},"buyer-procurement-engineer-ayutthaya":{"title":"Buyer / Senior Buyer and Procurement Engineer","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-buyer-procurement-engineer-ayutthaya.html"},"assembly-process-engineer-ayutthaya":{"title":"Die Attach, Wire Bond, Mold and Flip-Chip Engineer","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-assembly-process-engineer-ayutthaya.html"},"planner-ayutthaya":{"title":"Production Control and Material Control Planner / Senior Planner","location":"Ayutthaya, Thailand","plant":"ayutthaya","url":"careers-jobs-planner-ayutthaya.html"},"purchasing-supervisor-koh-kong":{"title":"Purchasing Supervisor","location":"Koh Kong, Cambodia","plant":"kohkong","url":"careers-jobs-purchasing-supervisor-koh-kong.html"},"pmc-officer-koh-kong":{"title":"Production and Material Control (PMC) Officer","location":"Koh Kong, Cambodia","plant":"kohkong","url":"careers-jobs-pmc-officer-koh-kong.html"}}</script>
+<script type="application/json" id="careers-plants">{"ayutthaya":{"name":"Ayutthaya","phone":"(035) 350803 ext. 824","email":"Recruiter@ayt.hanabk.th.com"},"lamphun":{"name":"Lamphun","phone":"(053) 581565 ext. 404 / 518","email":"rc_hana@lpn.hanabk.th.com"},"bangkok":{"name":"Bangkok HQ","phone":"02-551-1297 ext. 156","email":"recruit@hanabk.th.com"},"kohkong":{"name":"Koh Kong","phone":"016234113 / 016234114","email":"recruit@hanacambodia.com"},"jiaxing":{"name":"Jiaxing","phone":"086-0573-83528161","email":"recruit@hanajx.com"}}</script>
 
 
     </main>
@@ -999,7 +1017,7 @@
     </script>
 
     
-    <script src="js/careers-apply.js"></script>
+    <script src="js/careers-apply.js?v=3bGqwgUMO24RVqn8wGM8LZFLDgDQpDzUugkbKFc7qp4"></script>
     <script src="js/careers-role.js?v=cLeWBMv6bcJ7JYLR_LF60cy6iBgxI4nlsv8rBcsNJBo"></script>
 
 </body>
