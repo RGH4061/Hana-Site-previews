@@ -93,6 +93,7 @@
 </script>
 <style>
   .qr-embed .qr-v2, .qr-embed .ir-topbar, .qr-embed .ir-tabs { display: none; }
+  .qr-draft-chip { display:inline-block; vertical-align:middle; margin-left:10px; padding:3px 8px; border-radius:4px; background:#EEF0F3; color:#5B6470; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
   .qr-embed body { background: transparent; }
   .qr-embed .ir-wrap { padding-top: 18px; }
 </style>
@@ -125,8 +126,8 @@
 <main class="ir-wrap">
 <div class="ir-form-wrap qr-wrap">
   <div class="ir-form-head">
-    <h2>New quarterly results</h2>
-    <div class="sub">Creates the press release, financial statements and MD&amp;A as News items, plus any extra documents</div>
+    <h2 id="formTitle">New quarterly results</h2>
+    <div class="sub" id="formSub">Creates the press release, financial statements and MD&amp;A as News items, plus any extra documents</div>
   </div>
 
   <div class="ir-card">
@@ -316,7 +317,14 @@
   function fmt(d, l) { return d.preset ? PRESETS[d.preset][l](Q(), Y()) : ''; }
   function sectOf(d) { return d.standard || !$('s-' + d.key) ? PRESETS[d.preset].sect : +$('s-' + d.key).value; }
 
+  var IS_DRAFT = /[?&]draft=1/.test(location.search);
+  function updateHead() {
+    if (!IS_DRAFT) return;
+    $('formTitle').innerHTML = 'Q' + Q() + '/' + Y() + ' results <span class="qr-draft-chip">Draft</span>';
+    $('formSub').textContent = 'Saved draft set. Finish the documents and schedule them; all items go live together.';
+  }
   function update() {
+    updateHead();
     var q = Q(), y = Y();
     var rel = $('d').value ? +$('d').value.slice(0, 4) : y;
     $('filed').innerHTML = y + (rel !== y ? '<small>Released in ' + rel + '. Results are filed under the period’s year.</small>' : '<small>The period’s year.</small>');
