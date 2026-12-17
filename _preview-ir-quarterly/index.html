@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>Quarterly results (V2 prototype) — Hana Admin</title>
+<title>Add quarterly results — Hana Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600;800&amp;family=IBM+Plex+Mono:wght@500&amp;family=Noto+Sans+Thai:wght@400;600&amp;display=swap" rel="stylesheet" />
@@ -88,7 +88,7 @@
   }
 </style>
 <script>
-  // Inside the IR Admin mockup's V2 tab: hide this page's own header, tabs and banner.
+  // Inside the IR Admin mockup's quarterly tab: hide this page's own header, tabs and banner.
   if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('qr-embed');
 </script>
 <style>
@@ -99,7 +99,6 @@
 </style>
 </head>
 <body class="ir-body">
-<div class="qr-v2"><strong>V2 prototype, not in IT's V1.</strong> Static preview: nothing is saved or uploaded. Built 14 Dec 2026 for review.</div>
 
 <header class="ir-topbar">
   <div class="ir-brand">
@@ -259,7 +258,7 @@
     'mdna-en':  ['Management’s Discussion and Analysis for the Fourth Quarter Ending 31 December 2025', 'MDA_Q4_2026_EN.pdf'],
     'mdna-th':  ['', '']
   };
-  // Quarters already on the website (V2 reads this from the published items).
+  // Quarters already on the website (the real build reads this from the published items).
   var PUBLISHED = { '1/2026': '14 May 2026', '2/2026': '12 Aug 2026', '3/2026': '11 Nov 2026',
     '1/2025': '14 May 2025', '2/2025': '13 Aug 2025', '3/2025': '12 Nov 2025', '4/2025': '25 Feb 2026',
     '4/2024': '26 Feb 2025', '3/2024': '13 Nov 2024' };
